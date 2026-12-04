@@ -66,7 +66,7 @@ paso: el formato de proyecto y el importador (SPEC-002).
 | M2 — Núcleo y datos | Completado el 2026-12-04 (SPEC-002, SPEC-003 y SPEC-004) |
 | M3 — Importar y encuadrar | Completado el 2026-12-04 (SPEC-005) |
 | M4 — Subtítulos | Pendiente |
-| M5 — Exportación | En curso; ejecución real probada, pendiente la prueba interactiva y el CI de SPEC-006 |
+| M5 — Exportación | En curso; CI en verde, pendiente solo la prueba interactiva de la pestaña |
 | M6 — Distribución | Pendiente |
 
 ## Acciones y responsables
@@ -122,8 +122,7 @@ primeras condicionan M1–M5, no la definición.
 
 ## Próximos pasos
 
-1. Probar la pestaña Exportar con clics cuando la sesión esté desbloqueada y
-   confirmar el CI de SPEC-006.
+1. Probar la pestaña Exportar con clics cuando la sesión esté desbloqueada.
 2. Abordar la transcripción local y el inspector de subtítulos (M4).
 3. Verificar los codificadores de Windows y Linux y probar sus paquetes.
 
@@ -145,4 +144,5 @@ primeras condicionan M1–M5, no la definición.
 - 2026-12-04: SPEC-004 aceptada; M2 cerrado con 62 pruebas y CI en verde.
 - 2026-12-04: SPEC-005 aceptada; M3 cerrado con 65 pruebas y CI en verde.
 - 2026-12-04: SPEC-006 implementada; exportación real de MP4 y póster verificada
-  con FFmpeg, pendiente la prueba interactiva y el CI.
+  con FFmpeg y CI en verde. Pendiente solo la prueba interactiva por bloqueo de
+  sesión.

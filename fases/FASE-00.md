@@ -34,8 +34,8 @@ Fase en curso. Iniciada el 2026-12-04.
   local; pendiente el CI.
 - 2026-12-04 SPEC-006: iniciada e implementada. Comando de exportación con
   FFmpeg, ASS y fuentes, progreso, cancelación, póster y pestaña Exportar.
-  Ejecución real y prueba de la shell en verde; pendientes la prueba interactiva
-  y el CI.
+  Ejecución real, prueba de la shell y CI en verde; pendiente solo la prueba
+  interactiva de la pestaña.
 - 2026-12-04 SPEC-005: completada. Objetivo: importar y encuadrar desde la app.
   Trabajo realizado: comandos de proyecto, metadatos con ffprobe, biblioteca de
   recientes, shell, importación real y previsualización con seis formatos, zoom

@@ -4,9 +4,9 @@
 
 ## Estado
 
-`en-validacion`. Implementada el 2026-12-04. La ejecución real y la ruta de la
-shell están verificadas; quedan la prueba interactiva de la pestaña Exportar y el
-CI en las cuatro entradas.
+`en-validacion`. Implementada el 2026-12-04. La ejecución real, la ruta de la
+shell y el CI están verificados; solo queda la prueba interactiva de la pestaña
+Exportar, bloqueada por el cierre de sesión del Mac.
 
 ## Problema y valor esperado
 
@@ -42,24 +42,24 @@ cancelación, y que el archivo resultante se pueda reproducir y compartir.
 
 ## Requisitos
 
-- [ ] **R1. FFmpeg.** Se busca en `CAPTIONER_FFMPEG`, `~/.local/bin`,
+- [x] **R1. FFmpeg.** Se busca en `CAPTIONER_FFMPEG`, `~/.local/bin`,
   `/opt/homebrew/bin`, `/usr/local/bin` y el `PATH`.
-- [ ] **R2. Preparación.** El comando guarda el documento, sondea el vídeo, crea
+- [x] **R2. Preparación.** El comando guarda el documento, sondea el vídeo, crea
   `export/`, calcula `CropGeometry` con el tamaño de salida y escribe `subs.ass`
   cuando hay tramos y los subtítulos están activados.
-- [ ] **R3. Fuentes.** Copia la fuente del proyecto a `export/fonts/`, calcula la
+- [x] **R3. Fuentes.** Copia la fuente del proyecto a `export/fonts/`, calcula la
   escala tipográfica con `FontMetrics` y pasa `fontsdir` a libass.
-- [ ] **R4. Ejecución.** Lanza FFmpeg con el plan de la plataforma, en la carpeta
+- [x] **R4. Ejecución.** Lanza FFmpeg con el plan de la plataforma, en la carpeta
   `export/`, con salida y error capturados.
-- [ ] **R5. Temporal.** El MP4 se escribe como `.{stem}.part.mp4` y solo se
+- [x] **R5. Temporal.** El MP4 se escribe como `.{stem}.part.mp4` y solo se
   renombra al terminar; un fallo o cancelación lo borra.
-- [ ] **R6. Progreso y cancelación.** Emite `export-progress` con porcentaje y
+- [x] **R6. Progreso y cancelación.** Emite `export-progress` con porcentaje y
   segundos; cancelar mata el proceso y devuelve «exportación cancelada».
-- [ ] **R7. Póster.** Si está activo, genera el JPEG después del MP4; si falla,
+- [x] **R7. Póster.** Si está activo, genera el JPEG después del MP4; si falla,
   conserva el vídeo y devuelve un aviso.
-- [ ] **R8. Interfaz.** Pestaña Exportar con presets, 1080/720/640, Alta/Baja,
+- [x] **R8. Interfaz.** Pestaña Exportar con presets, 1080/720/640, Alta/Baja,
   póster, progreso, cancelar, resultado y «Mostrar en Finder».
-- [ ] **R9. Codificadores.** macOS usa VideoToolbox; Windows, Media Foundation;
+- [x] **R9. Codificadores.** macOS usa VideoToolbox; Windows, Media Foundation;
   Linux, VAAPI. Los dos últimos quedan pendientes de verificar.
 
 ## Restricciones y dependencias
@@ -93,7 +93,8 @@ cancelación, y que el archivo resultante se pueda reproducir y compartir.
 - [ ] La pestaña Exportar completa una exportación con progreso, cancelación y
   resultado visible. El código compila y la ruta que invoca está probada, pero
   la sesión de macOS se bloqueó antes de la comprobación con clics.
-- [ ] El CI pasa en macOS 15, Windows x64/ARM64 y Linux.
+- [x] El CI pasa en macOS 15, Windows x64/ARM64 y Linux
+  ([ejecución 47366861995](https://github.com/espilber/captioner/actions/runs/47366861995)).
 
 ## Plan de implementación
 
@@ -117,12 +118,13 @@ Evidencia local del 2026-12-04:
 - 67 pruebas en verde, Clippy y formato limpios.
 - La interfaz de Exportar compila y está conectada al comando; la prueba con
   clics quedó pendiente por el bloqueo de la sesión.
-- Pendiente: CI.
+- CI en verde: 67 pruebas y paquete en las cuatro entradas, con las pruebas
+  ignoradas de FFmpeg fuera del CI por diseño.
 
 ## Resultado de la validación
 
-Ejecución real verificada. La aceptación queda condicionada a la prueba
-interactiva de la pestaña y al CI.
+Ejecución real y CI verificados. La aceptación queda condicionada únicamente a
+la prueba interactiva de la pestaña Exportar.
 
 ## Desviaciones y decisiones
 
