@@ -12,10 +12,11 @@
   import ExportView from "./lib/ExportView.svelte";
   import FrameView from "./lib/FrameView.svelte";
   import ImportView from "./lib/ImportView.svelte";
+  import SubtitlesView from "./lib/SubtitlesView.svelte";
 
   let project = $state<ProjectView | null>(null);
   let recent = $state<RecentProject[]>([]);
-  let step = $state<"import" | "frame" | "export">("import");
+  let step = $state<"import" | "frame" | "subtitles" | "export">("import");
   let busy = $state(false);
   let error = $state<string | null>(null);
   let saveStatus = $state("Sin cambios");
@@ -168,7 +169,13 @@
         >
           Encuadrar
         </button>
-        <button disabled title="Llega en la siguiente fase">Subtítulos</button>
+        <button
+          class:active={step === "subtitles"}
+          disabled={!project}
+          onclick={() => (step = "subtitles")}
+        >
+          Subtítulos
+        </button>
         <button
           class:active={step === "export"}
           disabled={!project}
@@ -206,6 +213,10 @@
         {/if}
       {:else if step === "frame" && project}
         <FrameView {project} onchange={scheduleSave} />
+      {:else if step === "subtitles" && project}
+        {#key project.folder}
+          <SubtitlesView {project} onchange={scheduleSave} />
+        {/key}
       {:else if step === "export" && project}
         {#key project.folder}
           <ExportView {project} onchange={scheduleSave} onsave={saveNow} />
@@ -213,7 +224,7 @@
       {/if}
     </section>
 
-    {#if error && project && (step === "frame" || step === "export")}
+    {#if error && project && (step === "frame" || step === "subtitles" || step === "export")}
       <div class="toast" role="alert">{error}</div>
     {/if}
   </main>

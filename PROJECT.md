@@ -145,6 +145,7 @@ Propuesta sin fechas; se confirma al cerrar las decisiones pendientes.
 - **DEC-004** — Frontend Svelte 5 con Vite y TypeScript.
 - **DEC-005** — macOS 15 Sequoia y Windows en x64 y ARM64.
 - **DEC-006** — Repositorio en GitHub y CI con GitHub Actions.
+- **DEC-007** — Transcripción local con whisper-rs y modelo turbo.
 
 Detalle y consecuencias en [docs/decisiones.md](docs/decisiones.md).
 
@@ -189,6 +190,7 @@ En corto:
 - [SPEC-004 — Presets y planes de exportación](specs/SPEC-004-presets-planes-exportacion.md)
 - [SPEC-005 — Importar y encuadrar en la interfaz](specs/SPEC-005-importar-encuadrar-interfaz.md)
 - [SPEC-006 — Exportación real con FFmpeg](specs/SPEC-006-exportacion-real.md)
+- [SPEC-007 — Transcripción local y edición de subtítulos](specs/SPEC-007-transcripcion-local.md)
 - App original: [`../the-captioner`](../the-captioner)
   - [Decisiones de la 0.2.0](../the-captioner/docs/decisiones.md)
   - [Fase evolutiva](../the-captioner/docs/fase-evolucion.md)

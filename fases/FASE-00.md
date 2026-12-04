@@ -40,6 +40,10 @@ Fase en curso. Iniciada el 2026-12-04.
   Trabajo realizado: ejecución de FFmpeg con ASS y fuente, progreso, cancelación,
   póster y pestaña Exportar. Exportación real de 640 × 854 verificada, progreso y
   cancelación probados, CI en verde.
+- 2026-12-04 SPEC-007: iniciada e implementada. Motor whisper-rs con Metal,
+  descarga del modelo, extracción de audio, transcripción con tiempos por
+  palabra, editor de tramos, seis fuentes y quemado ASS. 68 pruebas en local;
+  pendiente el CI.
 - 2026-12-04 SPEC-005: completada. Objetivo: importar y encuadrar desde la app.
   Trabajo realizado: comandos de proyecto, metadatos con ffprobe, biblioteca de
   recientes, shell, importación real y previsualización con seis formatos, zoom

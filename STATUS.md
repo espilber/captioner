@@ -4,11 +4,11 @@
 
 ## Resumen ejecutivo
 
-La app ya importa, encuadra y exporta: crea el proyecto, muestra los metadatos,
-ajusta los seis formatos con zoom y arrastre y produce un MP4 con audio y póster.
-La ejecución real de FFmpeg está probada por línea de comandos y desde la ruta de
-la shell. Quedan la comprobación interactiva de la pestaña Exportar y la
-transcripción con su inspector.
+La app ya cubre el flujo completo salvo la distribución: importa, encuadra,
+transcribe en local con Whisper, permite editar los tramos y el estilo, y exporta
+MP4 con los subtítulos quemados y la palabra activa en ámbar. La descarga del
+modelo, la transcripción, la edición, el quemado y el CI de las fases anteriores
+están verificados.
 
 ## Estado general
 
@@ -44,6 +44,9 @@ paso: el formato de proyecto y el importador (SPEC-002).
 - SPEC-006 implementada y aceptada: exportación real con FFmpeg, ASS y fuente
   incluida, progreso, cancelación, póster y pestaña Exportar. MP4 de 640 × 854 y
   póster verificados desde la interfaz. M5 cerrado.
+- SPEC-007 implementada: descarga del modelo, transcripción local con whisper-rs,
+  editor de tramos, seis fuentes y subtítulos quemados. 3 tramos y 18 palabras
+  desde voz real, edición y exportación verificadas.
 
 ## Situación por área
 
@@ -52,7 +55,7 @@ paso: el formato de proyecto y el importador (SPEC-002).
 | Definición | Cerrada para arrancar; quedan decisiones menores en `PROJECT.md` |
 | Dominio | Formatos, datos, geometría, subtítulos, ASS y planes de exportación; 62 pruebas en verde |
 | Interfaz | Barra lateral, pestañas, importar y encuadrar con vídeo real; Subtítulos y Exportar deshabilitadas |
-| Uso real | Importar, encuadrar, exportar MP4 y póster funciona en macOS; falta transcribir |
+| Uso real | Importar, encuadrar, transcribir, editar subtítulos y exportar funciona en macOS |
 | Entrega | Paquetes para macOS arm64, Windows x64/ARM64 y Linux x64 desde el CI |
 | Multimedia | Sin verificar los codificadores de Windows y Linux |
 | Transcripción | Motor recomendado (`whisper-rs`), pendiente de confirmar |
@@ -66,7 +69,7 @@ paso: el formato de proyecto y el importador (SPEC-002).
 | M1 — Fundaciones multiplataforma | Completado el 2026-12-04 (SPEC-001 aceptada) |
 | M2 — Núcleo y datos | Completado el 2026-12-04 (SPEC-002, SPEC-003 y SPEC-004) |
 | M3 — Importar y encuadrar | Completado el 2026-12-04 (SPEC-005) |
-| M4 — Subtítulos | Pendiente |
+| M4 — Subtítulos | En curso; transcripción, descarga y edición implementadas, pendiente el CI de SPEC-007 |
 | M5 — Exportación | Completado el 2026-12-04 (SPEC-006) |
 | M6 — Distribución | Pendiente |
 
@@ -120,12 +123,13 @@ primeras condicionan M1–M5, no la definición.
 - [SPEC-004](specs/SPEC-004-presets-planes-exportacion.md) — `aceptada`.
 - [SPEC-005](specs/SPEC-005-importar-encuadrar-interfaz.md) — `aceptada`.
 - [SPEC-006](specs/SPEC-006-exportacion-real.md) — `aceptada`.
+- [SPEC-007](specs/SPEC-007-transcripcion-local.md) — `en-validacion`.
 
 ## Próximos pasos
 
-1. Abordar la transcripción local y el inspector de subtítulos (M4).
-2. Verificar los codificadores de Windows y Linux y probar sus paquetes.
-3. Empaquetar FFmpeg LGPL por plataforma y preparar la distribución (M6).
+1. Confirmar el CI de SPEC-007 y cerrar M4.
+2. Empaquetar FFmpeg y el modelo, y preparar la distribución (M6).
+3. Verificar los codificadores de Windows y Linux en hardware real.
 
 ## Historial resumido
 
@@ -146,3 +150,5 @@ primeras condicionan M1–M5, no la definición.
 - 2026-12-04: SPEC-005 aceptada; M3 cerrado con 65 pruebas y CI en verde.
 - 2026-12-04: SPEC-006 aceptada; M5 cerrado. Exportación real desde la interfaz,
   progreso y cancelación verificados, CI en verde.
+- 2026-12-04: SPEC-007 implementada; transcripción, descarga, edición y quemado
+  verificados. Pendiente CI y prueba interactiva de cancelación.

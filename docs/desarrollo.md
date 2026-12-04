@@ -8,6 +8,7 @@
   `rust-toolchain.toml`.
 - **Node 22 LTS** o posterior (el CI usa 22; el Mac de desarrollo tiene 26).
 - **macOS 15** o posterior para la app de escritorio.
+- **CMake** y **libclang** para compilar whisper.cpp; en macOS vienen con Xcode.
 - En Linux, las dependencias de Tauri 2:
   `libwebkit2gtk-4.1-dev`, `build-essential`, `curl`, `wget`, `file`,
   `libxdo-dev`, `libssl-dev`, `libayatana-appindicator3-dev` y `librsvg2-dev`.
@@ -74,6 +75,19 @@ cargo test -p captioner-desktop --lib -- --ignored --nocapture
 
 La primera genera un MP4 y un póster desde un vídeo sintético; la segunda exporta
 un proyecto completo a través de la ruta de la shell.
+
+
+## Transcripción local
+
+Whisper se compila con `whisper-rs`; hace falta **CMake** y **libclang** en la
+máquina que compila. En macOS vienen con Xcode; en Linux se instalan con
+`clang`, `libclang-dev` y `cmake`.
+
+- Modelo por defecto: `ggml-large-v3-turbo-q5_0.bin` (574 MB) en
+  `app_data/models/`.
+- `CAPTIONER_WHISPER_MODEL=/ruta/modelo.bin` usa un modelo local.
+- `CAPTIONER_WHISPER_URL=https://…` cambia la URL de descarga (pruebas).
+- El modelo no se versiona y no viaja en el bundle.
 
 ## CI
 

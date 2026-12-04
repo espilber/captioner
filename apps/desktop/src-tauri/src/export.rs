@@ -403,7 +403,7 @@ fn slug(text: &str) -> String {
     }
 }
 
-fn ffmpeg_binary() -> PathBuf {
+pub(crate) fn ffmpeg_binary() -> PathBuf {
     if let Ok(path) = std::env::var("CAPTIONER_FFMPEG") {
         return PathBuf::from(path);
     }

@@ -170,6 +170,34 @@ artefactos de cada ejecución para descargarlos o adjuntarlos a una release.
   `espilber` y configurado como credential helper de git para HTTPS.
 - Los secretos de firma vivirán en GitHub Secrets, nunca en el repositorio.
 
+## DEC-007 — Transcripción local con whisper-rs y modelo turbo
+
+**Decidido el 2026-12-04.**
+
+La transcripción usa **whisper-rs 0.16** (bindings de whisper.cpp) con Metal en
+macOS y CPU en el resto. El modelo por defecto es
+**`ggml-large-v3-turbo-q5_0.bin`** (574 MB), descargado a `app_data/models/` la
+primera vez. El idioma por defecto es español. Los tiempos por palabra salen de
+los tokens con `token_timestamps`.
+
+**Por qué.** Es local y multiplataforma, sin CoreML ni Python. Turbo cuantizado
+se acerca al tamaño del modelo de la app original (627 MB) y es más rápido que
+Large v3 completo, manteniendo calidad suficiente para español.
+
+**Consecuencia.**
+
+- La primera transcripción necesita red para descargar 574 MB; después funciona
+  sin conexión.
+- En macOS se usa Metal; en Windows y Linux, CPU hasta verificar GPU.
+- `ffmpeg` extrae audio mono a 16 kHz antes de Whisper.
+- El modelo se guarda fuera del binario y del repositorio.
+- `CAPTIONER_WHISPER_MODEL` permite usar un modelo local y
+  `CAPTIONER_WHISPER_URL` una URL distinta para pruebas.
+- whisper-rs 0.16 tiene un fallo en `set_abort_callback_safe`; se usa el callback
+  C con un `Arc<AtomicBool>` propio para cancelar.
+- El ASS usa `WrapStyle: 0` de forma temporal para que libass ajuste las líneas
+  largas; los saltos explícitos siguen funcionando.
+
 ## Pendientes
 
 Las decisiones todavía abiertas se mantienen en

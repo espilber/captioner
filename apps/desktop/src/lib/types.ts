@@ -126,3 +126,44 @@ export function matchPreset(
     )?.id ?? "custom"
   );
 }
+
+export type CaptionerFont =
+  | "carter-one"
+  | "anton"
+  | "bebas-neue"
+  | "barlow-condensed"
+  | "montserrat"
+  | "lora";
+
+export const FONTS: { id: CaptionerFont; title: string }[] = [
+  { id: "carter-one", title: "Carter One" },
+  { id: "anton", title: "Anton" },
+  { id: "bebas-neue", title: "Bebas Neue" },
+  { id: "barlow-condensed", title: "Barlow Condensed Semibold" },
+  { id: "montserrat", title: "Montserrat Bold" },
+  { id: "lora", title: "Lora Bold" },
+];
+
+export type ModelStatus = {
+  path: string;
+  exists: boolean;
+  size: number;
+  managed: boolean;
+};
+
+export type ModelProgress = {
+  received: number;
+  total: number;
+  percent: number;
+};
+
+export type TranscribeProgress = {
+  percent: number;
+  stage: "loading" | "transcribing" | "done" | "cancelled";
+};
+
+export type TranscriptionResult = {
+  document: ProjectDocument;
+  cues: number;
+  words: number;
+};

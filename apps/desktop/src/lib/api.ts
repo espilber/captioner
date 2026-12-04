@@ -59,3 +59,22 @@ export function cancelExport(): Promise<boolean> {
 export function revealExport(path: string): Promise<void> {
   return invoke("reveal_export", { path });
 }
+
+export function modelStatus(): Promise<ModelStatus> {
+  return invoke("model_status");
+}
+
+export function downloadModel(): Promise<ModelStatus> {
+  return invoke("download_model");
+}
+
+export function transcribeProject(
+  folder: string,
+  language: string | null,
+): Promise<TranscriptionResult> {
+  return invoke("transcribe_project", { folder, language });
+}
+
+export function cancelTranscription(): Promise<boolean> {
+  return invoke("cancel_transcription");
+}

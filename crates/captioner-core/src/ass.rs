@@ -78,7 +78,7 @@ impl AssBuilder {
             "ScriptType: v4.00+".to_string(),
             format!("PlayResX: {}", width as i64),
             format!("PlayResY: {}", height as i64),
-            "WrapStyle: 2".to_string(),
+            "WrapStyle: 0".to_string(),
             "ScaledBorderAndShadow: yes".to_string(),
             "YCbCr Matrix: TV.709".to_string(),
             String::new(),
