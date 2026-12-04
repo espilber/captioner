@@ -89,8 +89,16 @@ pub async fn transcribe_project(
     language: Option<String>,
 ) -> Result<TranscriptionResult, String> {
     let cancelled = state.cancelled.clone();
+    state.cancelled.store(false, Ordering::SeqCst);
+    let model = model_path(&app);
     tauri::async_runtime::spawn_blocking(move || {
-        transcribe_sync(&app, cancelled, Path::new(&folder), language.as_deref())
+        transcribe_sync(
+            Some(&app),
+            cancelled,
+            Path::new(&folder),
+            language.as_deref(),
+            &model,
+        )
     })
     .await
     .map_err(|error| error.to_string())?
@@ -189,19 +197,18 @@ fn download_model_sync(app: &AppHandle) -> Result<ModelStatus, String> {
 }
 
 fn transcribe_sync(
-    app: &AppHandle,
+    app: Option<&AppHandle>,
     cancelled: Arc<AtomicBool>,
     folder: &Path,
     language: Option<&str>,
+    model: &Path,
 ) -> Result<TranscriptionResult, String> {
-    cancelled.store(false, Ordering::SeqCst);
     let mut document = ProjectDocument::read(folder).map_err(|error| error.to_string())?;
     let video = document
         .video
         .as_ref()
         .map(|video| folder.join(&video.file_name))
         .ok_or_else(|| "el proyecto no tiene vídeo".to_string())?;
-    let model = model_path(app);
     if !model.exists() {
         return Err("el modelo de voz no está descargado".to_string());
     }
@@ -216,16 +223,26 @@ fn transcribe_sync(
     }
 
     emit_transcribe(app, 0.0, "loading");
-    let context = WhisperContext::new_with_params(&model, WhisperContextParameters::default())
+    let mut context_params = WhisperContextParameters::default();
+    if std::env::var("CAPTIONER_WHISPER_CPU").is_ok() {
+        context_params.use_gpu(false);
+    }
+    let context = WhisperContext::new_with_params(model, context_params)
         .map_err(|error| format!("no se pudo cargar el modelo: {error}"))?;
     let mut whisper_state = context
         .create_state()
         .map_err(|error| format!("no se pudo preparar whisper: {error}"))?;
 
-    let threads = std::thread::available_parallelism()
-        .map(|value| value.get())
-        .unwrap_or(4)
-        .min(8) as i32;
+    let threads = std::env::var("CAPTIONER_WHISPER_THREADS")
+        .ok()
+        .and_then(|value| value.parse::<i32>().ok())
+        .unwrap_or_else(|| {
+            std::thread::available_parallelism()
+                .map(|value| value.get())
+                .unwrap_or(4)
+                .min(8) as i32
+        })
+        .clamp(1, 32);
     let mut params = FullParams::new(SamplingStrategy::Greedy { best_of: 1 });
     params.set_n_threads(threads);
     params.set_language(language);
@@ -237,9 +254,9 @@ fn transcribe_sync(
     params.set_token_timestamps(true);
     params.set_no_context(true);
 
-    let app_progress = app.clone();
+    let app_progress = app.cloned();
     params.set_progress_callback_safe(move |percent| {
-        emit_transcribe(&app_progress, f64::from(percent), "transcribing");
+        emit_transcribe(app_progress.as_ref(), f64::from(percent), "transcribing");
     });
     let abort_flag = Arc::into_raw(cancelled.clone()) as *mut std::ffi::c_void;
     unsafe {
@@ -251,11 +268,11 @@ fn transcribe_sync(
     unsafe {
         drop(Arc::from_raw(abort_flag as *const AtomicBool));
     }
-    result.map_err(|error| format!("la transcripción falló: {error}"))?;
     if cancelled.load(Ordering::SeqCst) {
         emit_transcribe(app, 100.0, "cancelled");
         return Err("transcripción cancelada".to_string());
     }
+    result.map_err(|error| format!("la transcripción falló: {error}"))?;
 
     let segments = collect_segments(&whisper_state)?;
     let drafts = SubtitleBuilder::cues(&segments);
@@ -433,14 +450,16 @@ unsafe extern "C" fn abort_callback(data: *mut std::ffi::c_void) -> bool {
     flag.load(Ordering::Relaxed)
 }
 
-fn emit_transcribe(app: &AppHandle, percent: f64, stage: &str) {
-    let _ = app.emit(
-        "transcribe-progress",
-        TranscribeProgress {
-            percent,
-            stage: stage.to_string(),
-        },
-    );
+fn emit_transcribe(app: Option<&AppHandle>, percent: f64, stage: &str) {
+    if let Some(app) = app {
+        let _ = app.emit(
+            "transcribe-progress",
+            TranscribeProgress {
+                percent,
+                stage: stage.to_string(),
+            },
+        );
+    }
 }
 
 #[cfg(test)]
@@ -450,5 +469,94 @@ mod tests {
     #[test]
     fn el_modelo_por_defecto_es_el_turbo_cuantizado() {
         assert!(MODEL_FILE.contains("large-v3-turbo"));
+    }
+
+    #[test]
+    #[ignore = "requiere ffmpeg y un modelo local"]
+    fn cancela_la_transcripcion_sin_caer() {
+        use captioner_core::{
+            ExportQuality, ExportSettings, Frame, SCHEMA, SCHEMA_VERSION, Subtitles, VideoFormat,
+            VideoRef, WorkflowStep,
+        };
+
+        let model = env_model_path().or_else(|| {
+            let path = PathBuf::from("/tmp/ggml-tiny.bin");
+            path.exists().then_some(path)
+        });
+        let Some(model) = model else {
+            eprintln!("modelo no disponible; prueba omitida");
+            return;
+        };
+
+        let dir = tempfile::tempdir().expect("temporal");
+        let folder = dir.path().join("Proyecto");
+        fs::create_dir_all(&folder).expect("carpeta");
+        let video = folder.join("clip.mp4");
+        let generated = std::process::Command::new(ffmpeg_binary())
+            .args([
+                "-hide_banner",
+                "-loglevel",
+                "error",
+                "-y",
+                "-f",
+                "lavfi",
+                "-i",
+                "testsrc2=size=640x360:rate=10:duration=3",
+                "-f",
+                "lavfi",
+                "-i",
+                "sine=frequency=440:duration=3",
+                "-c:v",
+                "mpeg4",
+                "-q:v",
+                "4",
+                "-c:a",
+                "aac",
+                "-shortest",
+            ])
+            .arg(&video)
+            .output()
+            .expect("generar vídeo");
+        assert!(generated.status.success());
+
+        let now = chrono::Utc::now();
+        let document = ProjectDocument {
+            schema: SCHEMA.to_string(),
+            schema_version: SCHEMA_VERSION,
+            name: "Proyecto".to_string(),
+            created_at: now,
+            updated_at: now,
+            video: Some(VideoRef {
+                file_name: "clip.mp4".to_string(),
+            }),
+            frame: Frame {
+                format: VideoFormat::Square,
+                zoom: 1.0,
+                center_x: 0.5,
+                center_y: 0.5,
+            },
+            subtitles: Subtitles {
+                included: true,
+                font: captioner_core::CaptionerFont::Anton,
+                size: 38.0,
+                margin_percent: 16.0,
+                cues: Vec::new(),
+            },
+            export: ExportSettings {
+                width: captioner_core::ExportWidth::SMALL,
+                quality: ExportQuality::High,
+                poster: false,
+            },
+            last_step: Some(WorkflowStep::Subtitles),
+            imported_from: None,
+        };
+        document.write(&folder).expect("guardar");
+
+        let cancelled = Arc::new(AtomicBool::new(true));
+        let result = transcribe_sync(None, cancelled, &folder, Some("es"), &model);
+        assert!(result.is_err());
+        assert!(result.unwrap_err().contains("cancelada"));
+        let saved = ProjectDocument::read(&folder).expect("leer");
+        assert!(saved.subtitles.cues.is_empty());
     }
 }

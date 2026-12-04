@@ -44,6 +44,10 @@ Fase en curso. Iniciada el 2026-12-04.
   descarga del modelo, extracción de audio, transcripción con tiempos por
   palabra, editor de tramos, seis fuentes y quemado ASS. 68 pruebas en local;
   pendiente el CI.
+- 2026-12-04 SPEC-007: completada. Objetivo: transcribir y editar subtítulos.
+  Trabajo realizado: whisper-rs con Metal, descarga del modelo, extracción de
+  audio, cues con tiempos por palabra, editor, seis fuentes, ASS y quemado.
+  68 pruebas, cancelación verificada y CI en verde.
 - 2026-12-04 SPEC-005: completada. Objetivo: importar y encuadrar desde la app.
   Trabajo realizado: comandos de proyecto, metadatos con ffprobe, biblioteca de
   recientes, shell, importación real y previsualización con seis formatos, zoom

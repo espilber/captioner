@@ -44,9 +44,9 @@ paso: el formato de proyecto y el importador (SPEC-002).
 - SPEC-006 implementada y aceptada: exportación real con FFmpeg, ASS y fuente
   incluida, progreso, cancelación, póster y pestaña Exportar. MP4 de 640 × 854 y
   póster verificados desde la interfaz. M5 cerrado.
-- SPEC-007 implementada: descarga del modelo, transcripción local con whisper-rs,
+- SPEC-007 implementada y aceptada: descarga del modelo, transcripción local,
   editor de tramos, seis fuentes y subtítulos quemados. 3 tramos y 18 palabras
-  desde voz real, edición y exportación verificadas.
+  desde voz real, edición, cancelación y exportación verificadas. M4 cerrado.
 
 ## Situación por área
 
@@ -69,7 +69,7 @@ paso: el formato de proyecto y el importador (SPEC-002).
 | M1 — Fundaciones multiplataforma | Completado el 2026-12-04 (SPEC-001 aceptada) |
 | M2 — Núcleo y datos | Completado el 2026-12-04 (SPEC-002, SPEC-003 y SPEC-004) |
 | M3 — Importar y encuadrar | Completado el 2026-12-04 (SPEC-005) |
-| M4 — Subtítulos | En curso; transcripción, descarga y edición implementadas, pendiente el CI de SPEC-007 |
+| M4 — Subtítulos | Completado el 2026-12-04 (SPEC-007) |
 | M5 — Exportación | Completado el 2026-12-04 (SPEC-006) |
 | M6 — Distribución | Pendiente |
 
@@ -123,13 +123,13 @@ primeras condicionan M1–M5, no la definición.
 - [SPEC-004](specs/SPEC-004-presets-planes-exportacion.md) — `aceptada`.
 - [SPEC-005](specs/SPEC-005-importar-encuadrar-interfaz.md) — `aceptada`.
 - [SPEC-006](specs/SPEC-006-exportacion-real.md) — `aceptada`.
-- [SPEC-007](specs/SPEC-007-transcripcion-local.md) — `en-validacion`.
+- [SPEC-007](specs/SPEC-007-transcripcion-local.md) — `aceptada`.
 
 ## Próximos pasos
 
-1. Confirmar el CI de SPEC-007 y cerrar M4.
-2. Empaquetar FFmpeg y el modelo, y preparar la distribución (M6).
-3. Verificar los codificadores de Windows y Linux en hardware real.
+1. Abordar M6: empaquetar FFmpeg y las fuentes, firma y distribución.
+2. Verificar los codificadores de Windows y Linux en hardware real.
+3. Probar los instaladores de Windows x64/ARM64 y Linux.
 
 ## Historial resumido
 
@@ -150,5 +150,5 @@ primeras condicionan M1–M5, no la definición.
 - 2026-12-04: SPEC-005 aceptada; M3 cerrado con 65 pruebas y CI en verde.
 - 2026-12-04: SPEC-006 aceptada; M5 cerrado. Exportación real desde la interfaz,
   progreso y cancelación verificados, CI en verde.
-- 2026-12-04: SPEC-007 implementada; transcripción, descarga, edición y quemado
-  verificados. Pendiente CI y prueba interactiva de cancelación.
+- 2026-12-04: SPEC-007 aceptada; M4 cerrado. Transcripción, descarga, edición,
+  cancelación y quemado verificados; CI en verde en las cuatro entradas.

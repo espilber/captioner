@@ -87,6 +87,8 @@ máquina que compila. En macOS vienen con Xcode; en Linux se instalan con
   `app_data/models/`.
 - `CAPTIONER_WHISPER_MODEL=/ruta/modelo.bin` usa un modelo local.
 - `CAPTIONER_WHISPER_URL=https://…` cambia la URL de descarga (pruebas).
+- `CAPTIONER_WHISPER_THREADS=1` limita los hilos y `CAPTIONER_WHISPER_CPU=1`
+  desactiva GPU para pruebas lentas.
 - El modelo no se versiona y no viaja en el bundle.
 
 ## CI
