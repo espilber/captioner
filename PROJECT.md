@@ -187,6 +187,7 @@ En corto:
 - [SPEC-002 — Formato e importador](specs/SPEC-002-formato-proyecto-importador.md)
 - [SPEC-003 — Geometría, subtítulos y ASS](specs/SPEC-003-nucleo-geometria-subtitulos-ass.md)
 - [SPEC-004 — Presets y planes de exportación](specs/SPEC-004-presets-planes-exportacion.md)
+- [SPEC-005 — Importar y encuadrar en la interfaz](specs/SPEC-005-importar-encuadrar-interfaz.md)
 - App original: [`../the-captioner`](../the-captioner)
   - [Decisiones de la 0.2.0](../the-captioner/docs/decisiones.md)
   - [Fase evolutiva](../the-captioner/docs/fase-evolucion.md)

@@ -39,6 +39,8 @@ paso: el formato de proyecto y el importador (SPEC-002).
   de fuente, con 53 pruebas, 180 eventos reales y CI en verde.
 - SPEC-004 implementada y aceptada: bitrates, estimación, presets y planes de
   vídeo y póster, con 62 pruebas y CI en verde. M2 cerrado.
+- SPEC-005 implementada: importación real, biblioteca de recientes y
+  previsualización del encuadre con seis formatos, zoom y arrastre.
 
 ## Situación por área
 
@@ -46,7 +48,7 @@ paso: el formato de proyecto y el importador (SPEC-002).
 | --- | --- |
 | Definición | Cerrada para arrancar; quedan decisiones menores en `PROJECT.md` |
 | Dominio | Formatos, datos, geometría, subtítulos, ASS y planes de exportación; 62 pruebas en verde |
-| Interfaz | Shell Svelte 5 mínima con el acento; sin pantallas de los pasos |
+| Interfaz | Barra lateral, pestañas, importar y encuadrar con vídeo real; Subtítulos y Exportar deshabilitadas |
 | Entrega | Paquetes para macOS arm64, Windows x64/ARM64 y Linux x64 desde el CI |
 | Multimedia | Sin verificar los codificadores de Windows y Linux |
 | Transcripción | Motor recomendado (`whisper-rs`), pendiente de confirmar |
@@ -59,7 +61,7 @@ paso: el formato de proyecto y el importador (SPEC-002).
 | --- | --- |
 | M1 — Fundaciones multiplataforma | Completado el 2026-12-04 (SPEC-001 aceptada) |
 | M2 — Núcleo y datos | Completado el 2026-12-04 (SPEC-002, SPEC-003 y SPEC-004) |
-| M3 — Importar y encuadrar | Pendiente |
+| M3 — Importar y encuadrar | En curso; importación y previsualización implementadas, pendiente el CI de SPEC-005 |
 | M4 — Subtítulos | Pendiente |
 | M5 — Exportación | Pendiente |
 | M6 — Distribución | Pendiente |
@@ -112,12 +114,13 @@ primeras condicionan M1–M5, no la definición.
 - [SPEC-002](specs/SPEC-002-formato-proyecto-importador.md) — `aceptada`.
 - [SPEC-003](specs/SPEC-003-nucleo-geometria-subtitulos-ass.md) — `aceptada`.
 - [SPEC-004](specs/SPEC-004-presets-planes-exportacion.md) — `aceptada`.
+- [SPEC-005](specs/SPEC-005-importar-encuadrar-interfaz.md) — `en-validacion`.
 
 ## Próximos pasos
 
-1. Iniciar M3: abrir vídeo, leer metadatos y previsualizar el encuadre.
-2. Ejecutar FFmpeg de verdad y validar el MP4 y el póster (M5).
-3. Añadir la biblioteca de proyectos y las pestañas.
+1. Confirmar el CI de SPEC-005 y cerrar M3.
+2. Abordar la transcripción local y el inspector de subtítulos (M4).
+3. Ejecutar FFmpeg de verdad y validar el MP4 y el póster (M5).
 
 ## Historial resumido
 

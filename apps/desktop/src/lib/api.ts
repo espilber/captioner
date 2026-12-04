@@ -1,0 +1,46 @@
+import { convertFileSrc, invoke } from "@tauri-apps/api/core";
+import { open } from "@tauri-apps/plugin-dialog";
+import type { ProjectDocument, ProjectView, RecentProject, VideoInfo } from "./types";
+
+export async function pickVideo(): Promise<string | null> {
+  const selected = await open({
+    multiple: false,
+    directory: false,
+    title: "Elegir vídeo",
+    filters: [
+      {
+        name: "Vídeo",
+        extensions: ["mp4", "mov", "m4v", "mkv", "webm"],
+      },
+    ],
+  });
+  return typeof selected === "string" ? selected : null;
+}
+
+export function probeVideo(path: string): Promise<VideoInfo> {
+  return invoke("probe_video", { path });
+}
+
+export function createProject(videoPath: string): Promise<ProjectView> {
+  return invoke("create_project", { videoPath });
+}
+
+export function openProject(folder: string): Promise<ProjectView> {
+  return invoke("open_project", { folder });
+}
+
+export function saveProject(folder: string, document: ProjectDocument): Promise<ProjectDocument> {
+  return invoke("save_project", { folder, document });
+}
+
+export function listRecent(): Promise<RecentProject[]> {
+  return invoke("list_recent");
+}
+
+export function removeRecent(folder: string): Promise<void> {
+  return invoke("remove_recent", { folder });
+}
+
+export function videoUrl(path: string): string {
+  return convertFileSrc(path);
+}

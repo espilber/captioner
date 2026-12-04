@@ -49,6 +49,18 @@ npm run tauri build --prefix apps/desktop -- \
 
 Los paquetes quedan en `target/<target>/release/bundle/`.
 
+## Metadatos de vídeo
+
+La app usa `ffprobe` y lo busca en este orden:
+
+1. La variable `CAPTIONER_FFPROBE`.
+2. `~/.local/bin/ffprobe`.
+3. `/opt/homebrew/bin/ffprobe`.
+4. `/usr/local/bin/ffprobe`.
+5. El `PATH`.
+
+Todavía no viaja dentro del bundle; se empaquetará con FFmpeg en M5.
+
 ## CI
 
 GitHub Actions compila en `macos-15`, `windows-latest`, `windows-11-arm` y
