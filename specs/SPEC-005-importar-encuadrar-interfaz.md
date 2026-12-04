@@ -4,8 +4,8 @@
 
 ## Estado
 
-`en-validacion`. Implementada el 2026-12-04. Validación local completa; pendiente
-el CI en las cuatro entradas.
+`aceptada`. Implementada y validada el 2026-12-04, con CI en verde en las
+cuatro entradas.
 
 ## Problema y valor esperado
 
@@ -41,29 +41,29 @@ metadatos y ajustar el encuadre con el ratón y el teclado.
 
 ## Requisitos
 
-- [ ] **R1. Comandos.** `probe_video`, `create_project`, `open_project`,
+- [x] **R1. Comandos.** `probe_video`, `create_project`, `open_project`,
   `save_project`, `list_recent` y `remove_recent` funcionan desde la interfaz y
   devuelven errores legibles.
-- [ ] **R2. Carpeta.** El proyecto se crea en `~/Videos/Captioner`, como la app
+- [x] **R2. Carpeta.** El proyecto se crea en `~/Videos/Captioner`, como la app
   original. El nombre sale del archivo, se sanean `/\\:*?"<>|`, se limita a 80
   caracteres y se añade un sufijo numérico si la carpeta existe.
-- [ ] **R3. Copia.** El vídeo se copia dentro del proyecto con su nombre original;
+- [x] **R3. Copia.** El vídeo se copia dentro del proyecto con su nombre original;
   el `project.json` de la app Swift no se toca y el proyecto nuevo escribe
   `captioner.json`.
-- [ ] **R4. Metadatos.** `ffprobe` devuelve ancho, alto, duración, fps, códec y
+- [x] **R4. Metadatos.** `ffprobe` devuelve ancho, alto, duración, fps, códec y
   presencia de audio. Se busca en `CAPTIONER_FFPROBE`, `~/.local/bin`,
   `/opt/homebrew/bin`, `/usr/local/bin` y el `PATH`.
-- [ ] **R5. Recientes.** La lista guarda hasta 10 entradas con carpeta, nombre y
+- [x] **R5. Recientes.** La lista guarda hasta 10 entradas con carpeta, nombre y
   fecha de apertura. Quitar una entrada no borra la carpeta.
-- [ ] **R6. Shell.** Barra lateral con marca, Nuevo proyecto y biblioteca;
+- [x] **R6. Shell.** Barra lateral con marca, Nuevo proyecto y biblioteca;
   pestañas superiores; estado vacío con la acción de importar; nombre del
   proyecto y estado de guardado en la cabecera.
-- [ ] **R7. Encuadre.** La previsualización usa la misma geometría que el núcleo:
+- [x] **R7. Encuadre.** La previsualización usa la misma geometría que el núcleo:
   seis formatos, zoom 1–4, arrastre con puntero, flechas (10 px; 40 con Mayús),
   centrado y reproducción con tiempo actual.
-- [ ] **R8. Guardado.** Cambiar formato, zoom o centro guarda el documento con
+- [x] **R8. Guardado.** Cambiar formato, zoom o centro guarda el documento con
   retardo; abrir el proyecto restaura el encuadre y el último paso.
-- [ ] **R9. Seguridad.** El diálogo de archivos usa el permiso
+- [x] **R9. Seguridad.** El diálogo de archivos usa el permiso
   `dialog:default`; el vídeo se sirve por el protocolo de assets habilitado.
 
 ## Restricciones y dependencias
@@ -90,15 +90,15 @@ metadatos y ajustar el encuadre con el ratón y el teclado.
 
 ## Criterios de aceptación
 
-- [ ] Importar un MP4 desde el diálogo crea
+- [x] Importar un MP4 desde el diálogo crea
   `~/Videos/Captioner/<nombre>/` con el vídeo copiado y `captioner.json`.
-- [ ] El vídeo de prueba de 1280 × 720, 5 s, 30 fps, H.264 y audio muestra esos
+- [x] El vídeo de prueba de 1280 × 720, 5 s, 30 fps, H.264 y audio muestra esos
   metadatos en el inspector.
-- [ ] Cambiar a 1:1 y mover el encuadre queda guardado; al reabrir se mantiene.
-- [ ] Los seis formatos se dibujan con su proporción y el recorte coincide con
+- [x] Cambiar a 1:1 y mover el encuadre queda guardado; al reabrir se mantiene.
+- [x] Los seis formatos se dibujan con su proporción y el recorte coincide con
   `CropGeometry`.
-- [ ] La lista de recientes muestra el proyecto y quitarlo no borra la carpeta.
-- [ ] Las 65 pruebas pasan (62 del núcleo y 3 del backend) y el CI queda en verde
+- [x] La lista de recientes muestra el proyecto y quitarlo no borra la carpeta.
+- [x] Las 65 pruebas pasan (62 del núcleo y 3 del backend) y el CI queda en verde
   en macOS 15, Windows x64/ARM64 y Linux.
 
 ## Plan de implementación
@@ -125,11 +125,15 @@ Evidencia local del 2026-12-04:
 - 65 pruebas en verde (62 del núcleo y 3 del backend); Clippy y formato limpios.
 - Se corrigió la carpeta por defecto: Tauri resolvía `~/Movies` y la paridad con
   la app original exige `~/Videos/Captioner`.
-- Pendiente: CI en las cuatro entradas.
+- CI en verde: [ejecución 47361696434](https://github.com/espilber/captioner/actions/runs/47361696434),
+  con las 65 pruebas y el paquete en macOS 15, Windows x64/ARM64 y Linux.
 
 ## Resultado de la validación
 
-Validación local completa el 2026-12-04. La aceptación queda condicionada al CI.
+**Aceptada el 2026-12-04.** Los nueve requisitos y los seis criterios están
+verificados en local y en el CI. Queda la excepción conocida: la ventana se lanzó
+en macOS; Windows y Linux se validan por empaquetado hasta probar el instalador
+en hardware real.
 
 ## Desviaciones y decisiones
 

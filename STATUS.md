@@ -4,11 +4,11 @@
 
 ## Resumen ejecutivo
 
-El proyecto tiene base multiplataforma y el núcleo de datos cerrado: el formato
-`captioner.json` y el importador del `project.json` conservan ids, textos y
-tiempos de un proyecto real, con el CI en verde en las cuatro entradas. El
-siguiente bloque es la geometría de recorte y los subtítulos, que ya tienen
-referencia y pruebas en la app Swift.
+La app ya es usable de punta a punta en encuadre: importa un vídeo real, crea el
+proyecto, muestra sus metadatos y permite ajustar los seis formatos con zoom y
+arrastre, con autoguardado y biblioteca de recientes. El núcleo de datos,
+geometría, subtítulos y planes de exportación está cerrado y probado. Faltan la
+transcripción con su inspector y la ejecución real de FFmpeg.
 
 ## Estado general
 
@@ -39,8 +39,8 @@ paso: el formato de proyecto y el importador (SPEC-002).
   de fuente, con 53 pruebas, 180 eventos reales y CI en verde.
 - SPEC-004 implementada y aceptada: bitrates, estimación, presets y planes de
   vídeo y póster, con 62 pruebas y CI en verde. M2 cerrado.
-- SPEC-005 implementada: importación real, biblioteca de recientes y
-  previsualización del encuadre con seis formatos, zoom y arrastre.
+- SPEC-005 implementada y aceptada: importación real, biblioteca de recientes y
+  previsualización del encuadre, con 65 pruebas y CI en verde. M3 cerrado.
 
 ## Situación por área
 
@@ -49,6 +49,7 @@ paso: el formato de proyecto y el importador (SPEC-002).
 | Definición | Cerrada para arrancar; quedan decisiones menores en `PROJECT.md` |
 | Dominio | Formatos, datos, geometría, subtítulos, ASS y planes de exportación; 62 pruebas en verde |
 | Interfaz | Barra lateral, pestañas, importar y encuadrar con vídeo real; Subtítulos y Exportar deshabilitadas |
+| Uso real | Importar, encuadrar y reabrir funciona en macOS; falta exportar y transcribir |
 | Entrega | Paquetes para macOS arm64, Windows x64/ARM64 y Linux x64 desde el CI |
 | Multimedia | Sin verificar los codificadores de Windows y Linux |
 | Transcripción | Motor recomendado (`whisper-rs`), pendiente de confirmar |
@@ -61,7 +62,7 @@ paso: el formato de proyecto y el importador (SPEC-002).
 | --- | --- |
 | M1 — Fundaciones multiplataforma | Completado el 2026-12-04 (SPEC-001 aceptada) |
 | M2 — Núcleo y datos | Completado el 2026-12-04 (SPEC-002, SPEC-003 y SPEC-004) |
-| M3 — Importar y encuadrar | En curso; importación y previsualización implementadas, pendiente el CI de SPEC-005 |
+| M3 — Importar y encuadrar | Completado el 2026-12-04 (SPEC-005) |
 | M4 — Subtítulos | Pendiente |
 | M5 — Exportación | Pendiente |
 | M6 — Distribución | Pendiente |
@@ -114,13 +115,14 @@ primeras condicionan M1–M5, no la definición.
 - [SPEC-002](specs/SPEC-002-formato-proyecto-importador.md) — `aceptada`.
 - [SPEC-003](specs/SPEC-003-nucleo-geometria-subtitulos-ass.md) — `aceptada`.
 - [SPEC-004](specs/SPEC-004-presets-planes-exportacion.md) — `aceptada`.
-- [SPEC-005](specs/SPEC-005-importar-encuadrar-interfaz.md) — `en-validacion`.
+- [SPEC-005](specs/SPEC-005-importar-encuadrar-interfaz.md) — `aceptada`.
 
 ## Próximos pasos
 
-1. Confirmar el CI de SPEC-005 y cerrar M3.
+1. Ejecutar FFmpeg de verdad, con progreso y cancelación, y validar el MP4 y el
+   póster (M5).
 2. Abordar la transcripción local y el inspector de subtítulos (M4).
-3. Ejecutar FFmpeg de verdad y validar el MP4 y el póster (M5).
+3. Probar los paquetes de Windows y Linux en hardware real.
 
 ## Historial resumido
 
@@ -138,3 +140,4 @@ primeras condicionan M1–M5, no la definición.
 - 2026-12-04: SPEC-003 aceptada; geometría, subtítulos y ASS cerrados con 53
   pruebas y CI en verde.
 - 2026-12-04: SPEC-004 aceptada; M2 cerrado con 62 pruebas y CI en verde.
+- 2026-12-04: SPEC-005 aceptada; M3 cerrado con 65 pruebas y CI en verde.

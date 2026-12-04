@@ -32,6 +32,10 @@ Fase en curso. Iniciada el 2026-12-04.
   metadatos, biblioteca de recientes, shell con barra lateral y pestañas,
   importación desde el diálogo y previsualización del encuadre. 65 pruebas en
   local; pendiente el CI.
+- 2026-12-04 SPEC-005: completada. Objetivo: importar y encuadrar desde la app.
+  Trabajo realizado: comandos de proyecto, metadatos con ffprobe, biblioteca de
+  recientes, shell, importación real y previsualización con seis formatos, zoom
+  y arrastre. 65 pruebas y CI en verde.
 - 2026-12-04 SPEC-004: completada. Objetivo: contrato de exportación con FFmpeg.
   Trabajo realizado: bitrates Alta/Baja, estimación de tamaño, siete presets,
   plan de vídeo con perfil 640 y plan de póster. 62 pruebas y CI en verde.
