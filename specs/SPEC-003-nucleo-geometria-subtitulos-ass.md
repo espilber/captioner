@@ -4,8 +4,8 @@
 
 ## Estado
 
-`en-validacion`. Implementada el 2026-12-04. Validación local completa; pendiente
-el CI en las cuatro entradas.
+`aceptada`. Implementada y validada el 2026-12-04, con CI en verde en las
+cuatro entradas.
 
 ## Problema y valor esperado
 
@@ -41,25 +41,25 @@ sin Tauri y comparables con `CaptionerKit`.
 
 ## Requisitos
 
-- [ ] **R1. Geometría.** `CropGeometry` reproduce `CaptionerKit`: tamaños mínimos
+- [x] **R1. Geometría.** `CropGeometry` reproduce `CaptionerKit`: tamaños mínimos
   de 1, zoom entre 1 y 4, centro limitado para no dejar bordes, arrastre en
   puntos de lienzo, `crop_rect`, `display_size`, `video_offset` y
   `export_rect` con píxeles pares dentro del original.
-- [ ] **R2. Formato de salida.** `VideoFormat` conserva proporciones y tamaños,
+- [x] **R2. Formato de salida.** `VideoFormat` conserva proporciones y tamaños,
   incluido 3:4 a 640 → 854 y 16:9 a 720 → 404.
-- [ ] **R3. Tramos.** `SubtitleBuilder` corta por pausa (> 0,65 s), fin de frase,
+- [x] **R3. Tramos.** `SubtitleBuilder` corta por pausa (> 0,65 s), fin de frase,
   duración (> 7 s) y longitud (> 84 caracteres), fusiona tramos contiguos
   (≤ 0,35 s) sin cruzar frases y elimina solapes.
-- [ ] **R4. Tiempos.** `SubtitleTiming` reparte por longitud de palabra,
+- [x] **R4. Tiempos.** `SubtitleTiming` reparte por longitud de palabra,
   reajusta al mover un tramo, conserva los tiempos si el texto coincide y
   devuelve la palabra activa, incluida la más cercana en un hueco.
-- [ ] **R5. Timecode.** Formatea y parsea `2.5`, `0:02.10`, `1:02:03.45` y
+- [x] **R5. Timecode.** Formatea y parsea `2.5`, `0:02.10`, `1:02:03.45` y
   `2,5`, rechazando valores vacíos, negativos o no finitos.
-- [ ] **R6. ASS.** El documento usa `PlayRes` de 1080, calcula tamaño y margen
+- [x] **R6. ASS.** El documento usa `PlayRes` de 1080, calcula tamaño y margen
   sobre el alto real, escribe un `Dialogue` por palabra, corta cada tramo en el
   inicio del siguiente, no solapa eventos y resalta la palabra activa con
   `\1c`; los saltos `\N` son explícitos y el texto se escapa.
-- [ ] **R7. Fuentes.** `FontMetrics` lee `head` y `OS/2`, calcula `typo_scale` y
+- [x] **R7. Fuentes.** `FontMetrics` lee `head` y `OS/2`, calcula `typo_scale` y
   `win_scale`, y genera una copia con las métricas `win` igualadas a las
   tipográficas. Anton está incluida con su licencia.
 
@@ -86,15 +86,15 @@ sin Tauri y comparables con `CaptionerKit`.
 
 ## Criterios de aceptación
 
-- [ ] Las 53 pruebas del núcleo pasan: geometría, subtítulos, tiempo, ASS,
+- [x] Las 53 pruebas del núcleo pasan: geometría, subtítulos, tiempo, ASS,
   formato y métricas.
-- [ ] Anton da `typo_scale` ≈ 1,5054 y `win_scale` ≈ 1,7334; el parche iguala
+- [x] Anton da `typo_scale` ≈ 1,5054 y `win_scale` ≈ 1,7334; el parche iguala
   ambas y el ASS de 3:4 sube de 61 a 92 con la escala tipográfica.
-- [ ] El proyecto real genera 180 eventos `Dialogue`, uno por palabra, con
+- [x] El proyecto real genera 180 eventos `Dialogue`, uno por palabra, con
   cabecera 1080 × 1080 para 1:1.
-- [ ] El ASS conserva los acentos y el resaltado ámbar `#FFC857` en formato
+- [x] El ASS conserva los acentos y el resaltado ámbar `#FFC857` en formato
   `&H57C8FF`.
-- [ ] El CI pasa en macOS 15, Windows x64/ARM64 y Linux.
+- [x] El CI pasa en macOS 15, Windows x64/ARM64 y Linux.
 
 ## Plan de implementación
 
@@ -115,11 +115,14 @@ Evidencia local del 2026-12-04:
 - Anton: `typo_scale` ≈ 1,5054 y `win_scale` ≈ 1,7334; parche verificado.
 - Proyecto real: 180 eventos `Dialogue`, 194 líneas de ASS, `PlayResX/Y` de
   1080 y fuente Carter One con su escala propia.
-- Pendiente: CI en las cuatro entradas.
+- CI en verde: [ejecución 47325158912](https://github.com/espilber/captioner/actions/runs/47325158912),
+  con las 53 pruebas en macOS 15, Windows x64, Windows ARM64 y Linux.
 
 ## Resultado de la validación
 
-Validación local completa el 2026-12-04. La aceptación queda condicionada al CI.
+**Aceptada el 2026-12-04.** Los siete requisitos y los cinco criterios están
+verificados en local y en el CI. La geometría, los tramos y el ASS coinciden con
+los valores de referencia de la app Swift.
 
 ## Desviaciones y decisiones
 

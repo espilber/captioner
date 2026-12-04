@@ -21,6 +21,10 @@ Fase en curso. Iniciada el 2026-12-04.
 - 2026-12-04 SPEC-003: iniciada e implementada. Portadas la geometría de
   recorte, la construcción de tramos, los tiempos, el generador ASS y las
   métricas de fuente, con Anton incluida. 53 pruebas en local; pendiente el CI.
+- 2026-12-04 SPEC-003: completada. Objetivo: núcleo de encuadre y subtítulos.
+  Trabajo realizado: geometría, modelos y ajuste de tiempos, timecode, ASS con
+  palabra activa, métricas OpenType y Anton. 53 pruebas y 180 eventos ASS desde
+  el proyecto real; CI en verde.
 - 2026-12-04 SPEC-002: completada. Objetivo: formato propio e importador del v1.
   Trabajo realizado: tipos y validación, lectura y escritura atómica, importador
   con avisos, fixture sintético y 20 pruebas. Validación exacta con 29 tramos y

@@ -35,8 +35,8 @@ paso: el formato de proyecto y el importador (SPEC-002).
 - SPEC-002 implementada y aceptada: tipos, esquema, escritura atómica e
   importador, con 20 pruebas, validación exacta contra el proyecto real y CI en
   verde.
-- SPEC-003 implementada: geometría de recorte, tramos, tiempos, ASS y métricas
-  de fuente, con 53 pruebas y 180 eventos generados desde el proyecto real.
+- SPEC-003 implementada y aceptada: geometría, tramos, tiempos, ASS y métricas
+  de fuente, con 53 pruebas, 180 eventos reales y CI en verde.
 
 ## Situación por área
 
@@ -56,7 +56,7 @@ paso: el formato de proyecto y el importador (SPEC-002).
 | Hito | Estado |
 | --- | --- |
 | M1 — Fundaciones multiplataforma | Completado el 2026-12-04 (SPEC-001 aceptada) |
-| M2 — Núcleo y datos | En curso; datos, geometría, subtítulos y ASS implementados; pendiente el CI de SPEC-003 |
+| M2 — Núcleo y datos | En curso; datos, geometría, subtítulos y ASS cerrados; faltan los presets de red social |
 | M3 — Importar y encuadrar | Pendiente |
 | M4 — Subtítulos | Pendiente |
 | M5 — Exportación | Pendiente |
@@ -108,12 +108,12 @@ primeras condicionan M1–M5, no la definición.
 - [FASE-00](fases/FASE-00.md) — Fundaciones multiplataforma.
 - [SPEC-001](specs/SPEC-001-fundaciones-tauri.md) — `aceptada`.
 - [SPEC-002](specs/SPEC-002-formato-proyecto-importador.md) — `aceptada`.
-- [SPEC-003](specs/SPEC-003-nucleo-geometria-subtitulos-ass.md) — `en-validacion`.
+- [SPEC-003](specs/SPEC-003-nucleo-geometria-subtitulos-ass.md) — `aceptada`.
 
 ## Próximos pasos
 
-1. Confirmar el CI de SPEC-003 y cerrarla.
-2. Añadir el plan de exportación y el póster (M5) o las seis fuentes (M4).
+1. Portar los presets de red social y los bitrates de calidad.
+2. Añadir el plan de exportación y el póster (M5).
 3. Preparar la previsualización del encuadre en la shell Tauri.
 
 ## Historial resumido
@@ -129,3 +129,5 @@ primeras condicionan M1–M5, no la definición.
   CI en verde en macOS, Windows x64/ARM64 y Linux.
 - 2026-12-04: SPEC-001 aceptada; M1 cerrado.
 - 2026-12-04: SPEC-002 implementada, validada y aceptada con CI en verde.
+- 2026-12-04: SPEC-003 aceptada; geometría, subtítulos y ASS cerrados con 53
+  pruebas y CI en verde.
