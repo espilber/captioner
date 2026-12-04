@@ -33,6 +33,31 @@ impl ExportPlan {
         quality: ExportQuality,
         subtitles: Option<SubtitleBurn>,
     ) -> Self {
+        Self::new_with_encoder(
+            source,
+            destination,
+            format,
+            crop,
+            has_audio,
+            width,
+            quality,
+            subtitles,
+            "h264_videotoolbox",
+        )
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    pub fn new_with_encoder(
+        source: &Path,
+        destination: &Path,
+        format: VideoFormat,
+        crop: &CropGeometry,
+        has_audio: bool,
+        width: ExportWidth,
+        quality: ExportQuality,
+        subtitles: Option<SubtitleBurn>,
+        encoder: &str,
+    ) -> Self {
         let output_size = format.pixel_size(width.get());
         let rect = crop.export_rect();
 
@@ -59,7 +84,7 @@ impl ExportPlan {
             "-vf".to_string(),
             filters.join(","),
             "-c:v".to_string(),
-            "h264_videotoolbox".to_string(),
+            encoder.to_string(),
             "-pix_fmt".to_string(),
             "yuv420p".to_string(),
             "-map".to_string(),

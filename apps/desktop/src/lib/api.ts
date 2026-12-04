@@ -44,3 +44,18 @@ export function removeRecent(folder: string): Promise<void> {
 export function videoUrl(path: string): string {
   return convertFileSrc(path);
 }
+
+export function exportProject(
+  folder: string,
+  document: ProjectDocument,
+): Promise<ExportResult> {
+  return invoke("export_project", { folder, document });
+}
+
+export function cancelExport(): Promise<boolean> {
+  return invoke("cancel_export");
+}
+
+export function revealExport(path: string): Promise<void> {
+  return invoke("reveal_export", { path });
+}

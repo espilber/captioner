@@ -84,3 +84,45 @@ export function pixelSize(format: VideoFormat, width = 1080): { width: number; h
   const value = Math.round(width / item.aspect);
   return { width: width - (width % 2), height: Math.max(2, value - (value % 2)) };
 }
+
+export type ExportProgress = {
+  stage: "video" | "poster" | "done";
+  percent: number;
+  seconds: number;
+  speed: string | null;
+};
+
+export type ExportResult = {
+  videoPath: string;
+  posterPath: string | null;
+  warning: string | null;
+};
+
+export const PRESETS: {
+  id: string;
+  title: string;
+  format: VideoFormat;
+  width: number;
+  quality: ExportQuality;
+}[] = [
+  { id: "reel", title: "Reel / TikTok / Shorts", format: "9:16", width: 1080, quality: "high" },
+  { id: "feed", title: "Instagram Feed", format: "4:5", width: 1080, quality: "high" },
+  { id: "square", title: "Instagram cuadrado", format: "1:1", width: 1080, quality: "high" },
+  { id: "youtube", title: "YouTube", format: "16:9", width: 1080, quality: "high" },
+  { id: "youtube43", title: "YouTube 4:3", format: "4:3", width: 1080, quality: "high" },
+  { id: "linkedin", title: "LinkedIn", format: "4:5", width: 1080, quality: "high" },
+  { id: "whatsapp", title: "WhatsApp / correo", format: "3:4", width: 640, quality: "high" },
+];
+
+export function matchPreset(
+  format: VideoFormat,
+  width: number,
+  quality: ExportQuality,
+): string {
+  return (
+    PRESETS.find(
+      (preset) =>
+        preset.format === format && preset.width === width && preset.quality === quality,
+    )?.id ?? "custom"
+  );
+}

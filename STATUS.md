@@ -4,11 +4,11 @@
 
 ## Resumen ejecutivo
 
-La app ya es usable de punta a punta en encuadre: importa un vídeo real, crea el
-proyecto, muestra sus metadatos y permite ajustar los seis formatos con zoom y
-arrastre, con autoguardado y biblioteca de recientes. El núcleo de datos,
-geometría, subtítulos y planes de exportación está cerrado y probado. Faltan la
-transcripción con su inspector y la ejecución real de FFmpeg.
+La app ya importa, encuadra y exporta: crea el proyecto, muestra los metadatos,
+ajusta los seis formatos con zoom y arrastre y produce un MP4 con audio y póster.
+La ejecución real de FFmpeg está probada por línea de comandos y desde la ruta de
+la shell. Quedan la comprobación interactiva de la pestaña Exportar y la
+transcripción con su inspector.
 
 ## Estado general
 
@@ -41,6 +41,8 @@ paso: el formato de proyecto y el importador (SPEC-002).
   vídeo y póster, con 62 pruebas y CI en verde. M2 cerrado.
 - SPEC-005 implementada y aceptada: importación real, biblioteca de recientes y
   previsualización del encuadre, con 65 pruebas y CI en verde. M3 cerrado.
+- SPEC-006 implementada: exportación real con FFmpeg, ASS y fuente incluida,
+  progreso, cancelación, póster y pestaña Exportar. MP4 de 640 × 854 verificado.
 
 ## Situación por área
 
@@ -49,7 +51,7 @@ paso: el formato de proyecto y el importador (SPEC-002).
 | Definición | Cerrada para arrancar; quedan decisiones menores en `PROJECT.md` |
 | Dominio | Formatos, datos, geometría, subtítulos, ASS y planes de exportación; 62 pruebas en verde |
 | Interfaz | Barra lateral, pestañas, importar y encuadrar con vídeo real; Subtítulos y Exportar deshabilitadas |
-| Uso real | Importar, encuadrar y reabrir funciona en macOS; falta exportar y transcribir |
+| Uso real | Importar, encuadrar, exportar MP4 y póster funciona en macOS; falta transcribir |
 | Entrega | Paquetes para macOS arm64, Windows x64/ARM64 y Linux x64 desde el CI |
 | Multimedia | Sin verificar los codificadores de Windows y Linux |
 | Transcripción | Motor recomendado (`whisper-rs`), pendiente de confirmar |
@@ -64,7 +66,7 @@ paso: el formato de proyecto y el importador (SPEC-002).
 | M2 — Núcleo y datos | Completado el 2026-12-04 (SPEC-002, SPEC-003 y SPEC-004) |
 | M3 — Importar y encuadrar | Completado el 2026-12-04 (SPEC-005) |
 | M4 — Subtítulos | Pendiente |
-| M5 — Exportación | Pendiente |
+| M5 — Exportación | En curso; ejecución real probada, pendiente la prueba interactiva y el CI de SPEC-006 |
 | M6 — Distribución | Pendiente |
 
 ## Acciones y responsables
@@ -116,13 +118,14 @@ primeras condicionan M1–M5, no la definición.
 - [SPEC-003](specs/SPEC-003-nucleo-geometria-subtitulos-ass.md) — `aceptada`.
 - [SPEC-004](specs/SPEC-004-presets-planes-exportacion.md) — `aceptada`.
 - [SPEC-005](specs/SPEC-005-importar-encuadrar-interfaz.md) — `aceptada`.
+- [SPEC-006](specs/SPEC-006-exportacion-real.md) — `en-validacion`.
 
 ## Próximos pasos
 
-1. Ejecutar FFmpeg de verdad, con progreso y cancelación, y validar el MP4 y el
-   póster (M5).
+1. Probar la pestaña Exportar con clics cuando la sesión esté desbloqueada y
+   confirmar el CI de SPEC-006.
 2. Abordar la transcripción local y el inspector de subtítulos (M4).
-3. Probar los paquetes de Windows y Linux en hardware real.
+3. Verificar los codificadores de Windows y Linux y probar sus paquetes.
 
 ## Historial resumido
 
@@ -141,3 +144,5 @@ primeras condicionan M1–M5, no la definición.
   pruebas y CI en verde.
 - 2026-12-04: SPEC-004 aceptada; M2 cerrado con 62 pruebas y CI en verde.
 - 2026-12-04: SPEC-005 aceptada; M3 cerrado con 65 pruebas y CI en verde.
+- 2026-12-04: SPEC-006 implementada; exportación real de MP4 y póster verificada
+  con FFmpeg, pendiente la prueba interactiva y el CI.

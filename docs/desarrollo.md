@@ -59,7 +59,21 @@ La app usa `ffprobe` y lo busca en este orden:
 4. `/usr/local/bin/ffprobe`.
 5. El `PATH`.
 
-Todavía no viaja dentro del bundle; se empaquetará con FFmpeg en M5.
+`ffmpeg` se busca con el mismo criterio y admite `CAPTIONER_FFMPEG`. La
+exportación usa VideoToolbox en macOS, `h264_mf` en Windows y `h264_vaapi` en
+Linux; estos dos últimos están pendientes de verificar.
+
+Todavía no viajan dentro del bundle; se empaquetarán en M6.
+
+## Pruebas con FFmpeg real
+
+```bash
+cargo test --test ffmpeg_e2e -- --ignored --nocapture
+cargo test -p captioner-desktop --lib -- --ignored --nocapture
+```
+
+La primera genera un MP4 y un póster desde un vídeo sintético; la segunda exporta
+un proyecto completo a través de la ruta de la shell.
 
 ## CI
 

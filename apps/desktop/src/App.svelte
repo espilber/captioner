@@ -9,12 +9,13 @@
     saveProject,
   } from "./lib/api";
   import type { ProjectView, RecentProject } from "./lib/types";
+  import ExportView from "./lib/ExportView.svelte";
   import FrameView from "./lib/FrameView.svelte";
   import ImportView from "./lib/ImportView.svelte";
 
   let project = $state<ProjectView | null>(null);
   let recent = $state<RecentProject[]>([]);
-  let step = $state<"import" | "frame">("import");
+  let step = $state<"import" | "frame" | "export">("import");
   let busy = $state(false);
   let error = $state<string | null>(null);
   let saveStatus = $state("Sin cambios");
@@ -90,6 +91,12 @@
     }, 450);
   }
 
+  async function saveNow() {
+    if (!project) return;
+    project.document = await saveProject(project.folder, project.document);
+    saveStatus = "Guardado";
+  }
+
   function closeProject() {
     project = null;
     step = "import";
@@ -162,7 +169,13 @@
           Encuadrar
         </button>
         <button disabled title="Llega en la siguiente fase">Subtítulos</button>
-        <button disabled title="Llega en la siguiente fase">Exportar</button>
+        <button
+          class:active={step === "export"}
+          disabled={!project}
+          onclick={() => (step = "export")}
+        >
+          Exportar
+        </button>
       </nav>
       <div class="status">
         {#if project}
@@ -193,10 +206,14 @@
         {/if}
       {:else if step === "frame" && project}
         <FrameView {project} onchange={scheduleSave} />
+      {:else if step === "export" && project}
+        {#key project.folder}
+          <ExportView {project} onchange={scheduleSave} onsave={saveNow} />
+        {/key}
       {/if}
     </section>
 
-    {#if error && project && step === "frame"}
+    {#if error && project && (step === "frame" || step === "export")}
       <div class="toast" role="alert">{error}</div>
     {/if}
   </main>

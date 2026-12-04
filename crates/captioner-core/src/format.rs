@@ -21,6 +21,18 @@ pub enum VideoFormat {
 }
 
 impl VideoFormat {
+    /// Etiqueta corta del formato.
+    pub fn title(self) -> &'static str {
+        match self {
+            Self::ThreeFour => "3:4",
+            Self::FourFive => "4:5",
+            Self::NineSixteen => "9:16",
+            Self::Square => "1:1",
+            Self::FourThree => "4:3",
+            Self::SixteenNine => "16:9",
+        }
+    }
+
     /// Anchura dividida por altura.
     pub fn aspect(self) -> f64 {
         match self {
