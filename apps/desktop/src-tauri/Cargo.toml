@@ -1,0 +1,18 @@
+[package]
+name = "captioner-desktop"
+description = "App de escritorio de Captioner"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lib]
+name = "captioner_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.8.0", features = [] }
+
+[dependencies]
+tauri = { version = "2.13.0", features = [] }
+captioner-core = { workspace = true }

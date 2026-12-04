@@ -4,7 +4,8 @@
 
 ## Estado
 
-`borrador`. Pendiente de aprobación. Sin implementación iniciada.
+`lista-para-desarrollo`. Aprobada el 2026-12-04. Sin implementación iniciada;
+se aborda después de las fundaciones de SPEC-001.
 
 ## Problema y valor esperado
 

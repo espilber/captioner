@@ -43,7 +43,7 @@ verificar los codificadores de vídeo disponibles en Windows y Linux.
 
 | Hito | Estado |
 | --- | --- |
-| M1 — Fundaciones multiplataforma | En definición (SPEC-001, SPEC-002) |
+| M1 — Fundaciones multiplataforma | En curso (SPEC-001) |
 | M2 — Núcleo y datos | Pendiente |
 | M3 — Importar y encuadrar | Pendiente |
 | M4 — Subtítulos | Pendiente |
@@ -54,7 +54,7 @@ verificar los codificadores de vídeo disponibles en Windows y Linux.
 
 | Acción | Responsable | Estado |
 | --- | --- | --- |
-| Aprobar SPEC-001 y SPEC-002 | Por definir | Pendiente |
+| Aprobar SPEC-001 y SPEC-002 | David | Hecho 2026-12-04 |
 | Crear `espilber/captioner` (público) y subir el primer commit | David | Hecho 2026-12-04 |
 | Instalar Rust y Node LTS de referencia | Por definir | Pendiente |
 | Confirmar repositorio y CI | Por definir | Pendiente |
@@ -93,16 +93,15 @@ primeras condicionan M1–M5, no la definición.
 ## Fase en curso y especificaciones SDD activas
 
 - [FASE-00](fases/FASE-00.md) — Fundaciones multiplataforma.
-- [SPEC-001](specs/SPEC-001-fundaciones-tauri.md) — `borrador`.
-- [SPEC-002](specs/SPEC-002-formato-proyecto-importador.md) — `borrador`.
+- [SPEC-001](specs/SPEC-001-fundaciones-tauri.md) — `en-desarrollo`.
+- [SPEC-002](specs/SPEC-002-formato-proyecto-importador.md) — `lista-para-desarrollo`.
 
 ## Próximos pasos
 
-1. Aprobar las dos especificaciones.
-2. Instalar `rustup` y comprobar la versión.
-3. Inicializar el repositorio y publicar el esqueleto con CI para macOS 15,
-   Windows x64/ARM64 y Linux.
-4. Implementar el formato y el importador con el fixture sintético.
+1. Instalar `rustup` y comprobar la versión.
+2. Crear el workspace y la ventana Tauri 2 con el frontend Svelte 5.
+3. Añadir el workflow de CI para macOS 15, Windows x64/ARM64 y Linux.
+4. Implementar el formato y el importador con el fixture sintético (SPEC-002).
 
 ## Historial resumido
 

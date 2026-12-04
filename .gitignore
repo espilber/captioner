@@ -14,6 +14,9 @@ coverage/
 *.tsbuildinfo
 *.log
 
+# Tauri: esquemas y recursos generados
+apps/desktop/src-tauri/gen/
+
 # Distribución y paquetes
 dist/
 *.app

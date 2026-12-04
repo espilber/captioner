@@ -4,7 +4,7 @@
 
 ## Estado
 
-`borrador`. Pendiente de aprobación. Sin implementación iniciada.
+`en-desarrollo`. Aprobada el 2026-12-04 e iniciada el mismo día.
 
 ## Problema y valor esperado
 
