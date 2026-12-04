@@ -11,6 +11,8 @@ on:
 
 env:
   CARGO_TERM_COLOR: always
+  MACOSX_DEPLOYMENT_TARGET: "15.0"
+  CMAKE_OSX_DEPLOYMENT_TARGET: "15.0"
 
 jobs:
   build:
@@ -61,6 +63,14 @@ jobs:
             clang \
             libclang-dev \
             cmake
+
+      - name: Preparar ClangCL para Windows ARM64
+        if: matrix.os == 'windows-11-arm'
+        shell: pwsh
+        run: |
+          "CMAKE_GENERATOR_TOOLSET=ClangCL" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "CMAKE_C_COMPILER=clang-cl" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "CMAKE_CXX_COMPILER=clang-cl" | Out-File -FilePath $env:GITHUB_ENV -Append
 
       - uses: actions/setup-node@v7
         with:
