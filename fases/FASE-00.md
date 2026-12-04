@@ -17,7 +17,11 @@ Fase en curso. Iniciada el 2026-12-04.
   Tauri 2 y el workflow de CI.
 - 2026-12-04 SPEC-002: aprobada e iniciada. Implementados los tipos del dominio,
   el esquema `captioner.json`, la escritura atómica y el importador del v1, con
-  20 pruebas. Validación local con el proyecto real correcta; pendiente el CI.
+  20 pruebas. Validación local con el proyecto real correcta.
+- 2026-12-04 SPEC-002: completada. Objetivo: formato propio e importador del v1.
+  Trabajo realizado: tipos y validación, lectura y escritura atómica, importador
+  con avisos, fixture sintético y 20 pruebas. Validación exacta con 29 tramos y
+  180 palabras; CI en verde en las cuatro entradas.
 - 2026-12-04 SPEC-001: creado el workspace con `captioner-core`, la shell Tauri 2
   y el frontend Svelte 5. Añadido el workflow de CI y verificado el paquete y la
   ventana en macOS 15.

@@ -4,8 +4,8 @@
 
 ## Estado
 
-`en-validacion`. Aprobada e implementada el 2026-12-04. Validación local
-completa; pendiente el CI en las cuatro entradas.
+`aceptada`. Aprobada, implementada y validada el 2026-12-04, con CI en verde
+en las cuatro entradas.
 
 ## Problema y valor esperado
 
@@ -91,20 +91,20 @@ estado importado. La app nueva considera `captioner.json` la fuente de verdad.
 
 ## Requisitos
 
-- [ ] **R1. Esquema.** El formato lleva `schema: "captioner.project"` y
+- [x] **R1. Esquema.** El formato lleva `schema: "captioner.project"` y
   `schemaVersion: 1`. Una versión superior produce el error
   `VersiónDeEsquemaNoSoportada`, sin escribir nada.
-- [ ] **R2. Escritura atómica.** `captioner.json` se escribe en un temporal y se
+- [x] **R2. Escritura atómica.** `captioner.json` se escribe en un temporal y se
   renombra al terminar; un fallo no deja un archivo parcial. El JSON se emite
   legible, con claves ordenadas y saltos de línea finales.
-- [ ] **R3. Lectura tolerante hacia delante.** Las claves desconocidas se ignoran;
+- [x] **R3. Lectura tolerante hacia delante.** Las claves desconocidas se ignoran;
   los valores de enumeración desconocidos en el formato nuevo son un error, no un
   valor por defecto silencioso.
-- [ ] **R4. Validación.** Al cargar se comprueba: tiempos finitos y no negativos,
+- [x] **R4. Validación.** Al cargar se comprueba: tiempos finitos y no negativos,
   `start <= end` en tramos y palabras, `zoom` entre 1 y 4, `centerX`/`centerY`
   entre 0 y 1, `width` en 1080/720/640, `size` > 0 y `marginPercent` entre 0 y
   50. Los solapes entre tramos se permiten y se conservan.
-- [ ] **R5. Importador v1.** Lee `project.json` versión 1 (o menor) y produce el
+- [x] **R5. Importador v1.** Lee `project.json` versión 1 (o menor) y produce el
   documento nuevo con esta correspondencia:
 
   | Campo v1 | Campo nuevo | Regla |
@@ -124,16 +124,16 @@ estado importado. La app nueva considera `captioner.json` la fuente de verdad.
   | `exportPoster` | `export.poster` | Igual |
   | `lastStepRaw` | `lastStep` | `importVideo`→`import`, `frame`, `subtitles`, `export` |
 
-- [ ] **R6. Valores ausentes o inválidos del v1.** Se aplican los mismos valores
+- [x] **R6. Valores ausentes o inválidos del v1.** Se aplican los mismos valores
   por defecto que la app Swift y se registra un aviso no fatal: formato `3:4`,
   calidad `high`, ancho 1080, fuente `anton`, paso `null`, zoom 1, centro 0.5,
   subtítulos incluidos, póster desactivado, tamaño 38 y margen 16. Un `id` de
   tramo que no sea UUID válido es un error, igual que en Swift.
-- [ ] **R7. No destructivo.** El importador no modifica ni borra `project.json`
+- [x] **R7. No destructivo.** El importador no modifica ni borra `project.json`
   ni el vídeo. La suma de comprobación de ambos queda igual antes y después.
-- [ ] **R8. Reimportación.** Si ya existe `captioner.json`, el importador no lo
+- [x] **R8. Reimportación.** Si ya existe `captioner.json`, el importador no lo
   sobrescribe salvo petición explícita; la interfaz decidirá cómo preguntarlo.
-- [ ] **R9. Avisos.** El resultado de importar informa del número de tramos y
+- [x] **R9. Avisos.** El resultado de importar informa del número de tramos y
   palabras, del archivo de origen y de la lista de valores corregidos.
 
 ## Restricciones y dependencias
@@ -163,18 +163,18 @@ estado importado. La app nueva considera `captioner.json` la fuente de verdad.
 
 ## Criterios de aceptación
 
-- [ ] Importar el proyecto real de validación produce 29 tramos y 180 palabras,
+- [x] Importar el proyecto real de validación produce 29 tramos y 180 palabras,
   conserva los 29 UUID,
   el texto exacto, los tiempos, `1:1`, 720, `high`, póster activo, fuente
   `carter-one`, zoom 1, centro (0,5413…, 0,5) y paso `frame`.
-- [ ] Leer `captioner.json`, volver a escribirlo y releerlo da un documento
+- [x] Leer `captioner.json`, volver a escribirlo y releerlo da un documento
   semánticamente idéntico (incluidos los `f64`).
-- [ ] Los archivos de origen conservan su suma de comprobación tras importar.
-- [ ] Un `project.json` con `version: 2` devuelve `VersiónDeEsquemaNoSoportada` y
+- [x] Los archivos de origen conservan su suma de comprobación tras importar.
+- [x] Un `project.json` con `version: 2` devuelve `VersiónDeEsquemaNoSoportada` y
   no crea archivos.
-- [ ] Un JSON corrupto devuelve un error con la ruta y no deja `captioner.json`.
-- [ ] Las claves desconocidas del formato nuevo se ignoran sin fallar.
-- [ ] Las pruebas pasan en todas las plataformas y arquitecturas del CI, con rutas que contienen
+- [x] Un JSON corrupto devuelve un error con la ruta y no deja `captioner.json`.
+- [x] Las claves desconocidas del formato nuevo se ignoran sin fallar.
+- [x] Las pruebas pasan en todas las plataformas y arquitecturas del CI, con rutas que contienen
   espacios y acentos.
 
 ## Plan de implementación
@@ -200,12 +200,14 @@ Evidencia local del 2026-12-04:
 - Se detectó una deriva de 1 ulp en algunos `f64` por el parseo rápido de
   `serde_json`; se activó `float_roundtrip` y una prueba comprueba los bits.
 - `cargo fmt`, Clippy con `-D warnings` y todas las pruebas pasan en local.
-- Pendiente: CI en macOS 15, Windows x64/ARM64 y Linux.
+- CI en verde: [ejecución 47322131406](https://github.com/espilber/captioner/actions/runs/47322131406),
+  con las 20 pruebas en macOS 15, Windows x64, Windows ARM64 y Linux.
 
 ## Resultado de la validación
 
-Validación local completa el 2026-12-04. La aceptación queda condicionada al CI
-en las cuatro entradas y a marcar los requisitos y criterios.
+**Aceptada el 2026-12-04.** Los nueve requisitos y los siete criterios están
+verificados en local y en el CI. La importación del proyecto real conserva ids,
+textos, tiempos y palabras de forma exacta, y el origen no se modifica.
 
 ## Desviaciones y decisiones
 
