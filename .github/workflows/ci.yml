@@ -64,13 +64,23 @@ jobs:
             libclang-dev \
             cmake
 
-      - name: Preparar ClangCL para Windows ARM64
+      - name: Entorno MSVC ARM64
+        if: matrix.os == 'windows-11-arm'
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: arm64
+
+      - name: Preparar clang-cl para Windows ARM64
         if: matrix.os == 'windows-11-arm'
         shell: pwsh
         run: |
-          "CMAKE_GENERATOR_TOOLSET=ClangCL" | Out-File -FilePath $env:GITHUB_ENV -Append
-          "CMAKE_C_COMPILER=clang-cl" | Out-File -FilePath $env:GITHUB_ENV -Append
-          "CMAKE_CXX_COMPILER=clang-cl" | Out-File -FilePath $env:GITHUB_ENV -Append
+          $bin = "C:\Program Files\LLVM\bin"
+          if (!(Test-Path "$bin\clang-cl.exe")) { throw "clang-cl no encontrado" }
+          "CMAKE_GENERATOR=Ninja" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "CMAKE_C_COMPILER=$bin\clang-cl.exe" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "CMAKE_CXX_COMPILER=$bin\clang-cl.exe" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "LIBCLANG_PATH=$bin" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "PATH=$bin;$env:PATH" | Out-File -FilePath $env:GITHUB_ENV -Append
 
       - uses: actions/setup-node@v7
         with:
