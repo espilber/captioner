@@ -4,9 +4,8 @@
 
 ## Estado
 
-`en-validacion`. Implementada el 2026-12-04. La ejecución real, la ruta de la
-shell y el CI están verificados; solo queda la prueba interactiva de la pestaña
-Exportar, bloqueada por el cierre de sesión del Mac.
+`aceptada`. Implementada y validada el 2026-12-04, con ejecución real, prueba de
+la shell, pestaña Exportar y CI en verde.
 
 ## Problema y valor esperado
 
@@ -90,9 +89,8 @@ cancelación, y que el archivo resultante se pueda reproducir y compartir.
 - [x] La prueba ignorada de la shell exporta un proyecto completo, devuelve la
   ruta del MP4 y del póster y no deja archivos `.part.mp4`.
 - [x] El ASS con `Hola mundo` se quema sin error y el MP4 conserva el audio.
-- [ ] La pestaña Exportar completa una exportación con progreso, cancelación y
-  resultado visible. El código compila y la ruta que invoca está probada, pero
-  la sesión de macOS se bloqueó antes de la comprobación con clics.
+- [x] La pestaña Exportar completa una exportación con progreso, cancelación y
+  resultado visible.
 - [x] El CI pasa en macOS 15, Windows x64/ARM64 y Linux
   ([ejecución 47366861995](https://github.com/espilber/captioner/actions/runs/47366861995)).
 
@@ -116,21 +114,25 @@ Evidencia local del 2026-12-04:
   completo desde la shell, devuelve vídeo y póster y no deja `.part.mp4`.
 - Los recursos de la app incluyen `fonts/Anton-Regular.ttf` y su licencia.
 - 67 pruebas en verde, Clippy y formato limpios.
-- La interfaz de Exportar compila y está conectada al comando; la prueba con
-  clics quedó pendiente por el bloqueo de la sesión.
+- Prueba interactiva: exportación desde la pestaña con 640 píxeles y póster;
+  MP4 de 640 × 854, H.264, AAC, 5 s (622 KB) y JPEG de 34 KB, con la tarjeta de
+  resultado y las rutas visibles.
+- Progreso observado al 23 % (0:14 de 1:00) y al 15 %; cancelar detuvo el proceso,
+  dejó intacto el MP4 anterior y no creó archivos parciales.
 - CI en verde: 67 pruebas y paquete en las cuatro entradas, con las pruebas
   ignoradas de FFmpeg fuera del CI por diseño.
 
 ## Resultado de la validación
 
-Ejecución real y CI verificados. La aceptación queda condicionada únicamente a
-la prueba interactiva de la pestaña Exportar.
+**Aceptada el 2026-12-04.** Los nueve requisitos y los cinco criterios están
+verificados: ejecución real, ruta de la shell, interfaz con progreso y
+cancelación, y CI en las cuatro entradas.
 
 ## Desviaciones y decisiones
 
 - El codificador se pasa explícitamente al plan: VideoToolbox en macOS,
   `h264_mf` en Windows y `h264_vaapi` en Linux. Los dos últimos no se han podido
   probar aquí y se confirmarán con el empaquetado multiplataforma.
-- La sesión se bloqueó durante la prueba de la interfaz; no se simularon clics a
-  ciegas. La lógica que ejecuta la exportación sí está cubierta por la prueba de
-  la shell.
+- La prueba interactiva se hizo después de desbloquear la sesión, con clics
+  nativos; el primer intento de cancelar llegó cuando la exportación ya había
+  terminado, así que se repitió con un vídeo de un minuto.

@@ -36,6 +36,10 @@ Fase en curso. Iniciada el 2026-12-04.
   FFmpeg, ASS y fuentes, progreso, cancelación, póster y pestaña Exportar.
   Ejecución real, prueba de la shell y CI en verde; pendiente solo la prueba
   interactiva de la pestaña.
+- 2026-12-04 SPEC-006: completada. Objetivo: exportar MP4 y póster desde la app.
+  Trabajo realizado: ejecución de FFmpeg con ASS y fuente, progreso, cancelación,
+  póster y pestaña Exportar. Exportación real de 640 × 854 verificada, progreso y
+  cancelación probados, CI en verde.
 - 2026-12-04 SPEC-005: completada. Objetivo: importar y encuadrar desde la app.
   Trabajo realizado: comandos de proyecto, metadatos con ffprobe, biblioteca de
   recientes, shell, importación real y previsualización con seis formatos, zoom
