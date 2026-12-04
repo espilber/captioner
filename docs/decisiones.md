@@ -166,8 +166,8 @@ artefactos de cada ejecución para descargarlos o adjuntarlos a una release.
 - Los minutos son gratuitos en repositorios públicos; en privados consumen cuota
   y macOS multiplica el consumo. La visibilidad está pendiente.
 - El repositorio es **público**: `github.com/espilber/captioner`.
-- En este Mac no hay `gh` instalado ni credenciales de GitHub configuradas: el
-  remoto se crea desde la web y se sube con `git`, o se instala GitHub CLI.
+- GitHub CLI está instalado en `~/.local/bin/gh` (v2.106.1), autenticado como
+  `espilber` y configurado como credential helper de git para HTTPS.
 - Los secretos de firma vivirán en GitHub Secrets, nunca en el repositorio.
 
 ## Pendientes

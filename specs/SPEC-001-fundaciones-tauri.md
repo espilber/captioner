@@ -84,9 +84,9 @@ que puedan construirse las especificaciones siguientes.
 
 - **Rust no está instalado** en este Mac. `rustup` es requisito previo.
 - **CI en GitHub Actions** (DEC-006): repositorio público
-  `github.com/espilber/captioner`. Falta crearlo en GitHub. En este Mac no hay
-  `gh` ni credenciales configuradas, así que el remoto se crea desde la web y se
-  sube con `git`, o se instala la CLI.
+  `github.com/espilber/captioner`, ya creado y con `main` subido. El workflow
+  todavía no existe; se añade en este desarrollo. `gh` está instalado y
+  autenticado como `espilber`.
 - **Linux** necesita las dependencias de Tauri 2: `libwebkit2gtk-4.1-dev`,
   `build-essential`, `curl`, `wget`, `file`, `libxdo-dev`, `libssl-dev`,
   `libayatana-appindicator3-dev` y `librsvg2-dev`.

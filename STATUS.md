@@ -25,6 +25,7 @@ verificar los codificadores de vídeo disponibles en Windows y Linux.
 - Se escribieron `PROJECT.md`, `docs/decisiones.md` y dos especificaciones.
 - Se localizó un proyecto real de la app original (29 tramos y 180 palabras)
   para validar el importador.
+- Se creó el repositorio público `espilber/captioner` y se subió la definición.
 
 ## Situación por área
 
@@ -35,7 +36,7 @@ verificar los codificadores de vídeo disponibles en Windows y Linux.
 | Interfaz | Stack decidido; sin maquetas ni pantallas |
 | Multimedia | Sin verificar los codificadores de Windows y Linux |
 | Transcripción | Motor recomendado (`whisper-rs`), pendiente de confirmar |
-| Infraestructura | `github.com/espilber/captioner` (público) + Actions decididos (DEC-006); repositorio aún sin crear; objetivo macOS 15, Windows x64/ARM64 y Linux |
+| Infraestructura | `github.com/espilber/captioner` (público) creado y con `main` subido; workflow de Actions pendiente |
 | Compatibilidad | macOS 15 (Apple Silicon; universal en M6) y Windows x64/ARM64 decididos; Linux pendiente |
 
 ## Hitos y entregables
@@ -54,7 +55,7 @@ verificar los codificadores de vídeo disponibles en Windows y Linux.
 | Acción | Responsable | Estado |
 | --- | --- | --- |
 | Aprobar SPEC-001 y SPEC-002 | Por definir | Pendiente |
-| Crear `espilber/captioner` (público) y subir el primer commit | Por definir | Pendiente |
+| Crear `espilber/captioner` (público) y subir el primer commit | David | Hecho 2026-12-04 |
 | Instalar Rust y Node LTS de referencia | Por definir | Pendiente |
 | Confirmar repositorio y CI | Por definir | Pendiente |
 | Definir el fixture sintético del importador | Por definir | Pendiente |
@@ -77,9 +78,8 @@ verificar los codificadores de vídeo disponibles en Windows y Linux.
   desarrollo; hay que probar reproducción y CSS en el suelo, no solo en local.
 - **RISK-005. Universal de macOS.** En M6 hay que unir las dos arquitecturas y
   disponer de FFmpeg universal y firma válida para ambas; se probará en Intel.
-- **Dependencia. Repositorio.** Falta crear `espilber/captioner` en GitHub y
-  autenticar el primer push; sin él no hay CI. `gh` y las credenciales de GitHub
-  no están configurados en este Mac.
+- **Dependencia. Workflow de CI.** El repositorio ya existe, pero no hay
+  workflow hasta que se implemente SPEC-001; de momento no se ejecuta nada.
 - **Dependencia. Runner ARM64 de Windows.** `windows-11-arm` existe, pero hay que
   comprobar que está disponible para el tipo de repositorio elegido.
 - **Dependencia. FFmpeg LGPL por plataforma.** Aún no hay builds elegidas.
@@ -112,3 +112,4 @@ primeras condicionan M1–M5, no la definición.
   (DEC-005).
 - 2026-12-04: repositorio `espilber/captioner` público y CI con Actions
   (DEC-006).
+- 2026-12-04: repositorio creado y `main` subido; GitHub CLI autenticado.
