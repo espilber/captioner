@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "name": "Proyecto de ejemplo",
+  "createdAt": "2026-12-03T16:46:13Z",
+  "updatedAt": "2026-12-03T17:22:41Z",
+  "videoFileName": "clip.mp4",
+  "formatRaw": "square",
+  "zoom": 1.25,
+  "centerX": 0.5413490853658537,
+  "centerY": 0.5,
+  "includeSubtitles": true,
+  "exportPoster": true,
+  "exportWidth": 720,
+  "exportQualityRaw": "high",
+  "subtitleSize": 38,
+  "subtitleMarginPercent": 16,
+  "fontRaw": "carterOne",
+  "lastStepRaw": "frame",
+  "cues": [
+    {
+      "id": "4B49E167-8D1C-41B9-8313-08585319D66C",
+      "start": 0.41999998688697815,
+      "end": 1.940000057220459,
+      "text": "de Ariza padre e hijo",
+      "words": [
+        {
+          "text": "de",
+          "start": 0.41999998688697815,
+          "end": 0.6800000071525574
+        },
+        {
+          "text": "Ariza",
+          "start": 0.6800000071525574,
+          "end": 1.0800000429153442
+        },
+        {
+          "text": "padre",
+          "start": 1.0800000429153442,
+          "end": 1.440000057220459
+        }
+      ]
+    },
+    {
+      "id": "A0687758-5868-4F79-9B44-EA5BAEE60A26",
+      "start": 2.440000057220459,
+      "end": 3.9200000762939453,
+      "text": "¿y tú? 😊",
+      "words": [
+        {
+          "text": "¿y",
+          "start": 2.440000057220459,
+          "end": 2.5799999237060547
+        },
+        {
+          "text": "tú?",
+          "start": 2.5799999237060547,
+          "end": 3.9200000762939453
+        }
+      ]
+    }
+  ]
+}

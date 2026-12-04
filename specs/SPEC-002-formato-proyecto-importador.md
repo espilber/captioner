@@ -4,8 +4,8 @@
 
 ## Estado
 
-`lista-para-desarrollo`. Aprobada el 2026-12-04. Sin implementación iniciada;
-se aborda después de las fundaciones de SPEC-001.
+`en-validacion`. Aprobada e implementada el 2026-12-04. Validación local
+completa; pendiente el CI en las cuatro entradas.
 
 ## Problema y valor esperado
 
@@ -188,12 +188,24 @@ estado importado. La app nueva considera `captioner.json` la fuente de verdad.
 
 ## Evidencias y pruebas
 
-Pendiente: no hay implementación. El proyecto real de validación ya está
-localizado en la carpeta de proyectos de la app original en este Mac.
+Evidencia local del 2026-12-04:
+
+- 20 pruebas en verde: 4 unitarias de formatos y tamaños y 16 de integración del
+  documento y el importador.
+- Importación del proyecto real: 29 tramos, 180 palabras, ids, textos, tiempos y
+  palabras idénticos, sin avisos. La suma de comprobación del `project.json`
+  original no cambia y no se crea ni toca el vídeo.
+- El documento resultante declara `1:1`, 720, `high`, `carter-one` y paso
+  `frame`, como el original.
+- Se detectó una deriva de 1 ulp en algunos `f64` por el parseo rápido de
+  `serde_json`; se activó `float_roundtrip` y una prueba comprueba los bits.
+- `cargo fmt`, Clippy con `-D warnings` y todas las pruebas pasan en local.
+- Pendiente: CI en macOS 15, Windows x64/ARM64 y Linux.
 
 ## Resultado de la validación
 
-Pendiente.
+Validación local completa el 2026-12-04. La aceptación queda condicionada al CI
+en las cuatro entradas y a marcar los requisitos y criterios.
 
 ## Desviaciones y decisiones
 

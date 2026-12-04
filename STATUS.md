@@ -4,10 +4,11 @@
 
 ## Resumen ejecutivo
 
-El proyecto ya tiene una base multiplataforma funcional: el workspace, el crate de
-dominio, la shell Tauri 2 y el frontend Svelte 5 compilan y se empaquetan en
-macOS 15, Windows x64/ARM64 y Linux. El CI está en verde y publica un artefacto
-por plataforma. El siguiente paso es el formato de proyecto y el importador.
+El proyecto ya tiene base multiplataforma y el núcleo de datos: el formato
+`captioner.json` y el importador del `project.json` están implementados y
+validados en local contra un proyecto real, conservando ids, textos y tiempos.
+Falta que el CI confirme las cuatro entradas para cerrar SPEC-002; después toca la
+geometría de recorte y los subtítulos.
 
 ## Estado general
 
@@ -31,13 +32,15 @@ paso: el formato de proyecto y el importador (SPEC-002).
   cuatro entradas, con artefactos para macOS arm64, Windows x64/ARM64 y Linux.
 - SPEC-001 cerrada como aceptada, con la excepción de que la ventana solo se lanzó
   en macOS.
+- SPEC-002 implementada: tipos, esquema, escritura atómica e importador, con 20
+  pruebas y validación exacta contra el proyecto real.
 
 ## Situación por área
 
 | Área | Situación |
 | --- | --- |
 | Definición | Cerrada para arrancar; quedan decisiones menores en `PROJECT.md` |
-| Dominio | `captioner-core` vacío con una prueba; esquema e importador definidos en SPEC-002 |
+| Dominio | Formatos, documento, validación e importador implementados; 20 pruebas en verde |
 | Interfaz | Shell Svelte 5 mínima con el acento; sin pantallas de los pasos |
 | Entrega | Paquetes para macOS arm64, Windows x64/ARM64 y Linux x64 desde el CI |
 | Multimedia | Sin verificar los codificadores de Windows y Linux |
@@ -50,7 +53,7 @@ paso: el formato de proyecto y el importador (SPEC-002).
 | Hito | Estado |
 | --- | --- |
 | M1 — Fundaciones multiplataforma | Completado el 2026-12-04 (SPEC-001 aceptada) |
-| M2 — Núcleo y datos | Pendiente |
+| M2 — Núcleo y datos | En curso (SPEC-002 en validación) |
 | M3 — Importar y encuadrar | Pendiente |
 | M4 — Subtítulos | Pendiente |
 | M5 — Exportación | Pendiente |
@@ -101,13 +104,13 @@ primeras condicionan M1–M5, no la definición.
 
 - [FASE-00](fases/FASE-00.md) — Fundaciones multiplataforma.
 - [SPEC-001](specs/SPEC-001-fundaciones-tauri.md) — `aceptada`.
-- [SPEC-002](specs/SPEC-002-formato-proyecto-importador.md) — `lista-para-desarrollo`.
+- [SPEC-002](specs/SPEC-002-formato-proyecto-importador.md) — `en-validacion`.
 
 ## Próximos pasos
 
-1. Iniciar SPEC-002: tipos del dominio, esquema `captioner.json` e importador.
-2. Crear el fixture sintético y las pruebas de ida y vuelta.
-3. Validar con el proyecto real y registrar la evidencia.
+1. Confirmar el CI de SPEC-002 y cerrarla.
+2. Portar la geometría de recorte y los modelos de subtítulos desde `CaptionerKit`.
+3. Implementar el generador ASS y sus pruebas de paridad.
 
 ## Historial resumido
 
@@ -121,3 +124,4 @@ primeras condicionan M1–M5, no la definición.
 - 2026-12-04: esqueleto Tauri 2 + Svelte 5 compilado y verificado en macOS 15;
   CI en verde en macOS, Windows x64/ARM64 y Linux.
 - 2026-12-04: SPEC-001 aceptada; M1 cerrado.
+- 2026-12-04: SPEC-002 implementada y validada en local; pendiente el CI.
