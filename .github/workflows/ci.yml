@@ -80,6 +80,7 @@ jobs:
           "CMAKE_C_COMPILER=$bin\clang-cl.exe" | Out-File -FilePath $env:GITHUB_ENV -Append
           "CMAKE_CXX_COMPILER=$bin\clang-cl.exe" | Out-File -FilePath $env:GITHUB_ENV -Append
           "LIBCLANG_PATH=$bin" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "CXXFLAGS=/EHsc" | Out-File -FilePath $env:GITHUB_ENV -Append
           "PATH=$bin;$env:PATH" | Out-File -FilePath $env:GITHUB_ENV -Append
 
       - uses: actions/setup-node@v7
