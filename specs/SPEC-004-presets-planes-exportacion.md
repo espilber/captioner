@@ -4,8 +4,8 @@
 
 ## Estado
 
-`en-validacion`. Implementada el 2026-12-04. Validación local completa; pendiente
-el CI en las cuatro entradas.
+`aceptada`. Implementada y validada el 2026-12-04, con CI en verde en las
+cuatro entradas.
 
 ## Problema y valor esperado
 
@@ -36,21 +36,21 @@ la app Swift, antes de ejecutar FFmpeg desde la interfaz.
 
 ## Requisitos
 
-- [ ] **R1. Calidades.** Alta y Baja devuelven los bitrates aprobados por ancho:
+- [x] **R1. Calidades.** Alta y Baja devuelven los bitrates aprobados por ancho:
   1080 → 2.500/1.750, 720 → 1.250/900 y 640 → 900/600 kb/s; techo VBV y audio
   según la tabla de la 0.2.0.
-- [ ] **R2. Estimación.** `ExportEstimate::bytes` usa vídeo + audio, duración y un
+- [x] **R2. Estimación.** `ExportEstimate::bytes` usa vídeo + audio, duración y un
   3 % de margen; una duración no positiva devuelve 0.
-- [ ] **R3. Presets.** Los siete presets rellenan formato, ancho y calidad; la
+- [x] **R3. Presets.** Los siete presets rellenan formato, ancho y calidad; la
   coincidencia exacta devuelve el preset y cualquier otra combinación, `None`.
-- [ ] **R4. Plan de vídeo.** Argumentos con `crop`, `scale` Lanczos, `setsar=1`,
+- [x] **R4. Plan de vídeo.** Argumentos con `crop`, `scale` Lanczos, `setsar=1`,
   `h264_videotoolbox`, `yuv420p`, map de vídeo, bitrate, techo, `bufsize = 2 ×
   maxrate`, AAC o `-an`, `+faststart`, `-progress pipe:1` y destino final.
-- [ ] **R5. Perfil 640.** A 640 añade `-r 30`, H.264 Main 3.1 y audio a 44,1 kHz,
+- [x] **R5. Perfil 640.** A 640 añade `-r 30`, H.264 Main 3.1 y audio a 44,1 kHz,
   manteniendo el bitrate de la calidad elegida y sin `libx264` ni `-crf`.
-- [ ] **R6. Subtítulos.** Si se pide quemar, añade `ass=<archivo>` y
+- [x] **R6. Subtítulos.** Si se pide quemar, añade `ass=<archivo>` y
   `fontsdir=<carpeta>` cuando hay carpeta de fuentes.
-- [ ] **R7. Póster.** Primer fotograma con el mismo recorte y escala, `-q:v 3`,
+- [x] **R7. Póster.** Primer fotograma con el mismo recorte y escala, `-q:v 3`,
   `yuvj420p`, `-update 1` y salida JPEG al tamaño elegido.
 
 ## Restricciones y dependencias
@@ -73,14 +73,14 @@ la app Swift, antes de ejecutar FFmpeg desde la interfaz.
 
 ## Criterios de aceptación
 
-- [ ] Las 62 pruebas del núcleo pasan, incluidas las 9 de exportación.
-- [ ] El filtro de un cuadrado 1080 es exactamente
+- [x] Las 62 pruebas del núcleo pasan, incluidas las 9 de exportación.
+- [x] El filtro de un cuadrado 1080 es exactamente
   `crop=1080:1080:420:0,scale=1080:1080:flags=lanczos,setsar=1`.
-- [ ] Alta a 720 emite `1250k`, `1750k`, `3500k` y `160k`; Baja emite `900k`,
+- [x] Alta a 720 emite `1250k`, `1750k`, `3500k` y `160k`; Baja emite `900k`,
   `1250k`, `2500k` y `128k`.
-- [ ] 640 emite `main`, `3.1`, `30`, `44100` y no contiene `libx264` ni `-crf`.
-- [ ] El póster de 3:4 a 640 escala a 640 × 854 y usa `-q:v 3`.
-- [ ] El CI pasa en macOS 15, Windows x64/ARM64 y Linux.
+- [x] 640 emite `main`, `3.1`, `30`, `44100` y no contiene `libx264` ni `-crf`.
+- [x] El póster de 3:4 a 640 escala a 640 × 854 y usa `-q:v 3`.
+- [x] El CI pasa en macOS 15, Windows x64/ARM64 y Linux.
 
 ## Plan de implementación
 
@@ -99,11 +99,14 @@ Evidencia local del 2026-12-04:
 - Los filtros, bitrates, perfil de 640, audio y póster coinciden con los valores
   de referencia de la app Swift.
 - `cargo fmt` y `cargo clippy --workspace --all-targets -- -D warnings` limpios.
-- Pendiente: CI en las cuatro entradas.
+- CI en verde: [ejecución 47342539307](https://github.com/espilber/captioner/actions/runs/47342539307),
+  con las 62 pruebas en macOS 15, Windows x64, Windows ARM64 y Linux.
 
 ## Resultado de la validación
 
-Validación local completa el 2026-12-04. La aceptación queda condicionada al CI.
+**Aceptada el 2026-12-04.** Los siete requisitos y los seis criterios están
+verificados en local y en el CI. Los argumentos de FFmpeg coinciden con los de la
+app Swift para las mismas entradas.
 
 ## Desviaciones y decisiones
 

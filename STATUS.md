@@ -37,8 +37,8 @@ paso: el formato de proyecto y el importador (SPEC-002).
   verde.
 - SPEC-003 implementada y aceptada: geometría, tramos, tiempos, ASS y métricas
   de fuente, con 53 pruebas, 180 eventos reales y CI en verde.
-- SPEC-004 implementada: bitrates, estimación, presets y planes de vídeo y
-  póster, con 62 pruebas en local.
+- SPEC-004 implementada y aceptada: bitrates, estimación, presets y planes de
+  vídeo y póster, con 62 pruebas y CI en verde. M2 cerrado.
 
 ## Situación por área
 
@@ -58,7 +58,7 @@ paso: el formato de proyecto y el importador (SPEC-002).
 | Hito | Estado |
 | --- | --- |
 | M1 — Fundaciones multiplataforma | Completado el 2026-12-04 (SPEC-001 aceptada) |
-| M2 — Núcleo y datos | En curso; presets y planes de exportación implementados; pendiente el CI de SPEC-004 |
+| M2 — Núcleo y datos | Completado el 2026-12-04 (SPEC-002, SPEC-003 y SPEC-004) |
 | M3 — Importar y encuadrar | Pendiente |
 | M4 — Subtítulos | Pendiente |
 | M5 — Exportación | Pendiente |
@@ -111,13 +111,13 @@ primeras condicionan M1–M5, no la definición.
 - [SPEC-001](specs/SPEC-001-fundaciones-tauri.md) — `aceptada`.
 - [SPEC-002](specs/SPEC-002-formato-proyecto-importador.md) — `aceptada`.
 - [SPEC-003](specs/SPEC-003-nucleo-geometria-subtitulos-ass.md) — `aceptada`.
-- [SPEC-004](specs/SPEC-004-presets-planes-exportacion.md) — `en-validacion`.
+- [SPEC-004](specs/SPEC-004-presets-planes-exportacion.md) — `aceptada`.
 
 ## Próximos pasos
 
-1. Confirmar el CI de SPEC-004 y cerrar M2.
+1. Iniciar M3: abrir vídeo, leer metadatos y previsualizar el encuadre.
 2. Ejecutar FFmpeg de verdad y validar el MP4 y el póster (M5).
-3. Preparar la previsualización del encuadre en la shell Tauri.
+3. Añadir la biblioteca de proyectos y las pestañas.
 
 ## Historial resumido
 
@@ -134,3 +134,4 @@ primeras condicionan M1–M5, no la definición.
 - 2026-12-04: SPEC-002 implementada, validada y aceptada con CI en verde.
 - 2026-12-04: SPEC-003 aceptada; geometría, subtítulos y ASS cerrados con 53
   pruebas y CI en verde.
+- 2026-12-04: SPEC-004 aceptada; M2 cerrado con 62 pruebas y CI en verde.
