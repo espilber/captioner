@@ -1,0 +1,27 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Rust
+target/
+**/*.rs.bk
+
+# Node, Vite y frontend
+node_modules/
+.vite/
+coverage/
+*.tsbuildinfo
+*.log
+
+# Distribución y paquetes
+dist/
+*.app
+*.dmg
+*.msi
+*.AppImage
+
+# Secretos locales
+*.keystore
+*.jks
+.env.local

@@ -1,0 +1,59 @@
+# captioner-rust
+
+Creado: 2026-12-04
+
+Repositorio: <https://github.com/espilber/captioner>
+
+## Tipo de proyecto
+
+App de escritorio multiplataforma. Migración de `the-captioner` (hoy una app
+nativa de macOS en Swift y SwiftUI) a Rust.
+
+## Tecnología
+
+Rust con **Tauri 2** para el escritorio y un frontend web sobre el webview del
+sistema. El dominio (geometría, subtítulos, proyectos y presets) vive en un crate
+Rust sin interfaz. La exportación de vídeo se apoya en FFmpeg y la transcripción
+es local.
+
+Sistemas objetivo: **macOS 15 Sequoia o posterior**, **Windows x64 y ARM64** y
+**Linux** (distribución pendiente). Las tres plataformas se abordan desde el
+primer hito.
+
+## Descripción
+
+Utilidad de edición de vídeo para crear clips verticales y cuadrados con
+subtítulos quemados y la palabra activa resaltada. Cada vídeo es un **proyecto**
+autocontenido en su carpeta: copia del vídeo, encuadre, subtítulos y ajustes de
+exportación. La transcripción del audio es local y la exportación produce MP4
+con FFmpeg.
+
+El objetivo de este proyecto es conservar el comportamiento de la app original
+y llevarlo a macOS, Windows y Linux con una base de código Rust.
+
+## Estado
+
+Proyecto inicializado. Sin desarrollo iniciado.
+
+## Estructura
+
+- `PROJECT.md`: definición del proyecto, hitos y decisiones pendientes.
+- `STATUS.md`: estado ejecutivo y seguimiento.
+- `docs/`: alcance, decisiones y documentación de desarrollo.
+- `specs/`: especificaciones SDD de los desarrollos.
+- `fases/`: fases del proyecto y su registro de trabajos.
+
+## Documentación
+
+- [Definición del proyecto](PROJECT.md).
+- [Estado](STATUS.md).
+- [Alcance inicial](docs/alcance-inicial.md).
+- [Decisiones](docs/decisiones.md).
+- [FASE-00 — Fundaciones](fases/FASE-00.md).
+- [SPEC-001 — Fundaciones Tauri 2](specs/SPEC-001-fundaciones-tauri.md).
+- [SPEC-002 — Formato e importador](specs/SPEC-002-formato-proyecto-importador.md).
+
+## Referencia
+
+- App original: [`../the-captioner`](../the-captioner), en Swift 6 y SwiftUI.
+  Versión de referencia para la paridad: **0.2.0**.
