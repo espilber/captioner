@@ -35,13 +35,15 @@ paso: el formato de proyecto y el importador (SPEC-002).
 - SPEC-002 implementada y aceptada: tipos, esquema, escritura atómica e
   importador, con 20 pruebas, validación exacta contra el proyecto real y CI en
   verde.
+- SPEC-003 implementada: geometría de recorte, tramos, tiempos, ASS y métricas
+  de fuente, con 53 pruebas y 180 eventos generados desde el proyecto real.
 
 ## Situación por área
 
 | Área | Situación |
 | --- | --- |
 | Definición | Cerrada para arrancar; quedan decisiones menores en `PROJECT.md` |
-| Dominio | Formatos, documento, validación e importador implementados; 20 pruebas en verde |
+| Dominio | Formatos, datos, geometría, subtítulos y ASS implementados; 53 pruebas en verde |
 | Interfaz | Shell Svelte 5 mínima con el acento; sin pantallas de los pasos |
 | Entrega | Paquetes para macOS arm64, Windows x64/ARM64 y Linux x64 desde el CI |
 | Multimedia | Sin verificar los codificadores de Windows y Linux |
@@ -54,7 +56,7 @@ paso: el formato de proyecto y el importador (SPEC-002).
 | Hito | Estado |
 | --- | --- |
 | M1 — Fundaciones multiplataforma | Completado el 2026-12-04 (SPEC-001 aceptada) |
-| M2 — Núcleo y datos | En curso; datos cerrados, faltan geometría, subtítulos y ASS |
+| M2 — Núcleo y datos | En curso; datos, geometría, subtítulos y ASS implementados; pendiente el CI de SPEC-003 |
 | M3 — Importar y encuadrar | Pendiente |
 | M4 — Subtítulos | Pendiente |
 | M5 — Exportación | Pendiente |
@@ -106,12 +108,13 @@ primeras condicionan M1–M5, no la definición.
 - [FASE-00](fases/FASE-00.md) — Fundaciones multiplataforma.
 - [SPEC-001](specs/SPEC-001-fundaciones-tauri.md) — `aceptada`.
 - [SPEC-002](specs/SPEC-002-formato-proyecto-importador.md) — `aceptada`.
+- [SPEC-003](specs/SPEC-003-nucleo-geometria-subtitulos-ass.md) — `en-validacion`.
 
 ## Próximos pasos
 
-1. Portar `CropGeometry` y `SubtitleModels` desde `CaptionerKit` con sus pruebas.
-2. Implementar el generador ASS y la calibración de fuentes.
-3. Validar la paridad contra la app Swift con los mismos casos.
+1. Confirmar el CI de SPEC-003 y cerrarla.
+2. Añadir el plan de exportación y el póster (M5) o las seis fuentes (M4).
+3. Preparar la previsualización del encuadre en la shell Tauri.
 
 ## Historial resumido
 

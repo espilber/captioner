@@ -18,6 +18,9 @@ Fase en curso. Iniciada el 2026-12-04.
 - 2026-12-04 SPEC-002: aprobada e iniciada. Implementados los tipos del dominio,
   el esquema `captioner.json`, la escritura atómica y el importador del v1, con
   20 pruebas. Validación local con el proyecto real correcta.
+- 2026-12-04 SPEC-003: iniciada e implementada. Portadas la geometría de
+  recorte, la construcción de tramos, los tiempos, el generador ASS y las
+  métricas de fuente, con Anton incluida. 53 pruebas en local; pendiente el CI.
 - 2026-12-04 SPEC-002: completada. Objetivo: formato propio e importador del v1.
   Trabajo realizado: tipos y validación, lectura y escritura atómica, importador
   con avisos, fixture sintético y 20 pruebas. Validación exacta con 29 tramos y

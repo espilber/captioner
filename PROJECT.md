@@ -185,6 +185,7 @@ En corto:
 - [FASE-00 — Fundaciones](fases/FASE-00.md)
 - [SPEC-001 — Fundaciones Tauri 2](specs/SPEC-001-fundaciones-tauri.md)
 - [SPEC-002 — Formato e importador](specs/SPEC-002-formato-proyecto-importador.md)
+- [SPEC-003 — Geometría, subtítulos y ASS](specs/SPEC-003-nucleo-geometria-subtitulos-ass.md)
 - App original: [`../the-captioner`](../the-captioner)
   - [Decisiones de la 0.2.0](../the-captioner/docs/decisiones.md)
   - [Fase evolutiva](../the-captioner/docs/fase-evolucion.md)

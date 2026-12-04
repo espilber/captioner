@@ -40,6 +40,7 @@ Proyecto inicializado. Sin desarrollo iniciado.
 - `PROJECT.md`: definición del proyecto, hitos y decisiones pendientes.
 - `STATUS.md`: estado ejecutivo y seguimiento.
 - `crates/captioner-core/`: dominio Rust puro, sin Tauri.
+- `assets/fonts/`: fuentes OFL incluidas, con sus licencias.
 - `apps/desktop/`: frontend Svelte 5 + Vite y shell Tauri 2.
 - `docs/`: alcance, decisiones y documentación de desarrollo.
 - `specs/`: especificaciones SDD de los desarrollos.
@@ -56,6 +57,7 @@ Proyecto inicializado. Sin desarrollo iniciado.
 - [FASE-00 — Fundaciones](fases/FASE-00.md).
 - [SPEC-001 — Fundaciones Tauri 2](specs/SPEC-001-fundaciones-tauri.md).
 - [SPEC-002 — Formato e importador](specs/SPEC-002-formato-proyecto-importador.md).
+- [SPEC-003 — Geometría, subtítulos y ASS](specs/SPEC-003-nucleo-geometria-subtitulos-ass.md).
 
 ## Referencia
 

@@ -138,6 +138,18 @@ impl CaptionerFont {
         }
     }
 
+    /// Nombre PostScript de la fuente incluida.
+    pub fn postscript_name(self) -> &'static str {
+        match self {
+            Self::CarterOne => "CarterOne",
+            Self::Anton => "Anton-Regular",
+            Self::BebasNeue => "BebasNeue-Regular",
+            Self::BarlowCondensed => "BarlowCondensed-SemiBold",
+            Self::Montserrat => "Montserrat-Bold",
+            Self::Lora => "Lora-Bold",
+        }
+    }
+
     /// Familia que se escribe en el ASS.
     pub fn ass_family(self) -> &'static str {
         match self {
