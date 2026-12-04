@@ -58,6 +58,7 @@ Proyecto inicializado. Sin desarrollo iniciado.
 - [SPEC-001 — Fundaciones Tauri 2](specs/SPEC-001-fundaciones-tauri.md).
 - [SPEC-002 — Formato e importador](specs/SPEC-002-formato-proyecto-importador.md).
 - [SPEC-003 — Geometría, subtítulos y ASS](specs/SPEC-003-nucleo-geometria-subtitulos-ass.md).
+- [SPEC-004 — Presets y planes de exportación](specs/SPEC-004-presets-planes-exportacion.md).
 
 ## Referencia
 

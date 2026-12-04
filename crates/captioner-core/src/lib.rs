@@ -5,6 +5,7 @@
 
 pub mod ass;
 pub mod error;
+pub mod export;
 pub mod font_metrics;
 pub mod format;
 pub mod geometry;
@@ -15,8 +16,12 @@ pub mod timecode;
 
 pub use ass::{AssBuilder, SubtitleStyle};
 pub use error::ProjectError;
+pub use export::{ExportPlan, PosterPlan, SubtitleBurn};
 pub use font_metrics::FontMetrics;
-pub use format::{CaptionerFont, ExportQuality, ExportWidth, VideoFormat, WorkflowStep};
+pub use format::{
+    CaptionerFont, ExportEstimate, ExportQuality, ExportWidth, SocialPreset, VideoFormat,
+    WorkflowStep,
+};
 pub use geometry::{CropGeometry, PixelRect, Point, Rect, Size};
 pub use legacy::{ImportOutcome, import_folder, import_legacy_json};
 pub use model::{

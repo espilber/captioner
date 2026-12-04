@@ -101,6 +101,137 @@ pub enum ExportQuality {
     Low,
 }
 
+impl ExportQuality {
+    /// Bitrate medio de vídeo en kb/s para el ancho indicado.
+    pub fn video_bitrate_kbps(self, width: u32) -> u32 {
+        match (self, Self::level(width)) {
+            (Self::High, 0) => 2_500,
+            (Self::High, 1) => 1_250,
+            (Self::High, _) => 900,
+            (Self::Low, 0) => 1_750,
+            (Self::Low, 1) => 900,
+            (Self::Low, _) => 600,
+        }
+    }
+
+    /// Techo VBV en kb/s. `bufsize` es el doble.
+    pub fn maxrate_kbps(self, width: u32) -> u32 {
+        match (self, Self::level(width)) {
+            (Self::High, 0) => 3_500,
+            (Self::High, 1) => 1_750,
+            (Self::High, _) => 1_250,
+            (Self::Low, 0) => 2_500,
+            (Self::Low, 1) => 1_250,
+            (Self::Low, _) => 900,
+        }
+    }
+
+    pub fn audio_bitrate_kbps(self, width: u32) -> u32 {
+        match (self, Self::level(width)) {
+            (Self::High, 0) => 192,
+            (Self::High, 1) => 160,
+            (Self::High, _) => 128,
+            (Self::Low, 0) => 128,
+            (Self::Low, 1) => 128,
+            (Self::Low, _) => 96,
+        }
+    }
+
+    /// 0 = 1080, 1 = 720, 2 = 640.
+    fn level(width: u32) -> u8 {
+        if width >= 1080 {
+            0
+        } else if width >= 720 {
+            1
+        } else {
+            2
+        }
+    }
+}
+
+/// Estimación aproximada del tamaño de salida antes de exportar.
+pub struct ExportEstimate;
+
+impl ExportEstimate {
+    pub fn bytes(duration: f64, width: u32, quality: ExportQuality) -> i64 {
+        if duration <= 0.0 {
+            return 0;
+        }
+        let kbps = f64::from(quality.video_bitrate_kbps(width) + quality.audio_bitrate_kbps(width));
+        let bytes = kbps * 1_000.0 / 8.0 * duration * 1.03;
+        bytes.max(0.0) as i64
+    }
+}
+
+/// Atajos que rellenan formato, resolución y calidad a la vez.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SocialPreset {
+    Reel,
+    InstagramFeed,
+    InstagramSquare,
+    Youtube,
+    YoutubeFourThree,
+    Linkedin,
+    Whatsapp,
+}
+
+impl SocialPreset {
+    pub const ALL: [Self; 7] = [
+        Self::Reel,
+        Self::InstagramFeed,
+        Self::InstagramSquare,
+        Self::Youtube,
+        Self::YoutubeFourThree,
+        Self::Linkedin,
+        Self::Whatsapp,
+    ];
+
+    pub fn title(self) -> &'static str {
+        match self {
+            Self::Reel => "Instagram Reel / TikTok / Shorts",
+            Self::InstagramFeed => "Instagram Feed",
+            Self::InstagramSquare => "Instagram cuadrado",
+            Self::Youtube => "YouTube",
+            Self::YoutubeFourThree => "YouTube 4:3",
+            Self::Linkedin => "LinkedIn",
+            Self::Whatsapp => "WhatsApp / correo",
+        }
+    }
+
+    pub fn format(self) -> VideoFormat {
+        match self {
+            Self::Reel => VideoFormat::NineSixteen,
+            Self::InstagramFeed | Self::Linkedin => VideoFormat::FourFive,
+            Self::InstagramSquare => VideoFormat::Square,
+            Self::Youtube => VideoFormat::SixteenNine,
+            Self::YoutubeFourThree => VideoFormat::FourThree,
+            Self::Whatsapp => VideoFormat::ThreeFour,
+        }
+    }
+
+    pub fn width(self) -> ExportWidth {
+        match self {
+            Self::Whatsapp => ExportWidth::SMALL,
+            _ => ExportWidth::FULL,
+        }
+    }
+
+    pub fn quality(self) -> ExportQuality {
+        ExportQuality::High
+    }
+
+    /// El preset que coincide exactamente con los controles, o `None`.
+    pub fn matching(
+        format: VideoFormat,
+        width: ExportWidth,
+        quality: ExportQuality,
+    ) -> Option<Self> {
+        Self::ALL.into_iter().find(|preset| {
+            preset.format() == format && preset.width() == width && preset.quality() == quality
+        })
+    }
+}
+
 /// Galería cerrada de fuentes de subtítulos.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]

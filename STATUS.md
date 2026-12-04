@@ -37,13 +37,15 @@ paso: el formato de proyecto y el importador (SPEC-002).
   verde.
 - SPEC-003 implementada y aceptada: geometría, tramos, tiempos, ASS y métricas
   de fuente, con 53 pruebas, 180 eventos reales y CI en verde.
+- SPEC-004 implementada: bitrates, estimación, presets y planes de vídeo y
+  póster, con 62 pruebas en local.
 
 ## Situación por área
 
 | Área | Situación |
 | --- | --- |
 | Definición | Cerrada para arrancar; quedan decisiones menores en `PROJECT.md` |
-| Dominio | Formatos, datos, geometría, subtítulos y ASS implementados; 53 pruebas en verde |
+| Dominio | Formatos, datos, geometría, subtítulos, ASS y planes de exportación; 62 pruebas en verde |
 | Interfaz | Shell Svelte 5 mínima con el acento; sin pantallas de los pasos |
 | Entrega | Paquetes para macOS arm64, Windows x64/ARM64 y Linux x64 desde el CI |
 | Multimedia | Sin verificar los codificadores de Windows y Linux |
@@ -56,7 +58,7 @@ paso: el formato de proyecto y el importador (SPEC-002).
 | Hito | Estado |
 | --- | --- |
 | M1 — Fundaciones multiplataforma | Completado el 2026-12-04 (SPEC-001 aceptada) |
-| M2 — Núcleo y datos | En curso; datos, geometría, subtítulos y ASS cerrados; faltan los presets de red social |
+| M2 — Núcleo y datos | En curso; presets y planes de exportación implementados; pendiente el CI de SPEC-004 |
 | M3 — Importar y encuadrar | Pendiente |
 | M4 — Subtítulos | Pendiente |
 | M5 — Exportación | Pendiente |
@@ -109,11 +111,12 @@ primeras condicionan M1–M5, no la definición.
 - [SPEC-001](specs/SPEC-001-fundaciones-tauri.md) — `aceptada`.
 - [SPEC-002](specs/SPEC-002-formato-proyecto-importador.md) — `aceptada`.
 - [SPEC-003](specs/SPEC-003-nucleo-geometria-subtitulos-ass.md) — `aceptada`.
+- [SPEC-004](specs/SPEC-004-presets-planes-exportacion.md) — `en-validacion`.
 
 ## Próximos pasos
 
-1. Portar los presets de red social y los bitrates de calidad.
-2. Añadir el plan de exportación y el póster (M5).
+1. Confirmar el CI de SPEC-004 y cerrar M2.
+2. Ejecutar FFmpeg de verdad y validar el MP4 y el póster (M5).
 3. Preparar la previsualización del encuadre en la shell Tauri.
 
 ## Historial resumido
