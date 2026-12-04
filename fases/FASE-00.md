@@ -16,3 +16,11 @@ Fase en curso. Iniciada el 2026-12-04.
 - 2026-12-04 SPEC-001: aprobada e iniciado el desarrollo del workspace, la shell
   Tauri 2 y el workflow de CI.
 - 2026-12-04 SPEC-002: aprobada. Pendiente de inicio tras las fundaciones.
+- 2026-12-04 SPEC-001: creado el workspace con `captioner-core`, la shell Tauri 2
+  y el frontend Svelte 5. Añadido el workflow de CI y verificado el paquete y la
+  ventana en macOS 15.
+- 2026-12-04 SPEC-001: completada. Objetivo: base multiplataforma compilable.
+  Trabajo realizado: workspace, shell Tauri 2, frontend Svelte 5, icono, workflow
+  de CI y paquetes para macOS arm64, Windows x64/ARM64 y Linux x64. CI en verde;
+  la ventana solo se lanzó en macOS y queda comprobarla en el resto al probar el
+  paso Importar.

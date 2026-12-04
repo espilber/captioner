@@ -4,18 +4,17 @@
 
 ## Resumen ejecutivo
 
-El proyecto queda definido y con la primera fase abierta, pero **todavía no hay
-código**. Las decisiones de stack, plataformas, datos e interfaz están cerradas.
-El siguiente paso es montar el esqueleto Tauri 2 y compilarlo en macOS 15,
-Windows x64/ARM64 y Linux; hasta que eso ocurra no se puede portar dominio ni
-interfaz.
+El proyecto ya tiene una base multiplataforma funcional: el workspace, el crate de
+dominio, la shell Tauri 2 y el frontend Svelte 5 compilan y se empaquetan en
+macOS 15, Windows x64/ARM64 y Linux. El CI está en verde y publica un artefacto
+por plataforma. El siguiente paso es el formato de proyecto y el importador.
 
 ## Estado general
 
-**Ámbar.** La definición está al día y sin contradicciones, pero el arranque
-técnico depende de tres cosas sin resolver: instalar Rust en este Mac, confirmar
-el repositorio y el CI donde se compilarán macOS 15, Windows x64/ARM64 y Linux, y
-verificar los codificadores de vídeo disponibles en Windows y Linux.
+**Verde.** M1 está cerrado: la base compila y empaqueta en macOS 15, Windows
+x64/ARM64 y Linux, con CI en verde y artefactos descargables. Los riesgos de
+codificadores y transcripción siguen abiertos, pero no bloquean el siguiente
+paso: el formato de proyecto y el importador (SPEC-002).
 
 ## Avances desde la última actualización
 
@@ -26,24 +25,31 @@ verificar los codificadores de vídeo disponibles en Windows y Linux.
 - Se localizó un proyecto real de la app original (29 tramos y 180 palabras)
   para validar el importador.
 - Se creó el repositorio público `espilber/captioner` y se subió la definición.
+- Se montó el workspace Rust y la app Tauri 2 con frontend Svelte 5; el paquete
+  de macOS se genera y la ventana se verificó con captura.
+- Se añadió el workflow de CI y la primera compilación salió en verde en las
+  cuatro entradas, con artefactos para macOS arm64, Windows x64/ARM64 y Linux.
+- SPEC-001 cerrada como aceptada, con la excepción de que la ventana solo se lanzó
+  en macOS.
 
 ## Situación por área
 
 | Área | Situación |
 | --- | --- |
 | Definición | Cerrada para arrancar; quedan decisiones menores en `PROJECT.md` |
-| Dominio | Sin código; esquema y correspondencia del importador definidos en SPEC-002 |
-| Interfaz | Stack decidido; sin maquetas ni pantallas |
+| Dominio | `captioner-core` vacío con una prueba; esquema e importador definidos en SPEC-002 |
+| Interfaz | Shell Svelte 5 mínima con el acento; sin pantallas de los pasos |
+| Entrega | Paquetes para macOS arm64, Windows x64/ARM64 y Linux x64 desde el CI |
 | Multimedia | Sin verificar los codificadores de Windows y Linux |
 | Transcripción | Motor recomendado (`whisper-rs`), pendiente de confirmar |
-| Infraestructura | `github.com/espilber/captioner` (público) creado y con `main` subido; workflow de Actions pendiente |
+| Infraestructura | Repositorio público con `main`; CI en verde y artefactos por plataforma |
 | Compatibilidad | macOS 15 (Apple Silicon; universal en M6) y Windows x64/ARM64 decididos; Linux pendiente |
 
 ## Hitos y entregables
 
 | Hito | Estado |
 | --- | --- |
-| M1 — Fundaciones multiplataforma | En curso (SPEC-001) |
+| M1 — Fundaciones multiplataforma | Completado el 2026-12-04 (SPEC-001 aceptada) |
 | M2 — Núcleo y datos | Pendiente |
 | M3 — Importar y encuadrar | Pendiente |
 | M4 — Subtítulos | Pendiente |
@@ -60,6 +66,7 @@ verificar los codificadores de vídeo disponibles en Windows y Linux.
 | Confirmar repositorio y CI | Por definir | Pendiente |
 | Definir el fixture sintético del importador | Por definir | Pendiente |
 | Preparar el binario universal de macOS (M6) | Por definir | Pendiente |
+| Iniciar SPEC-002: esquema y importador | Por definir | Pendiente |
 
 ## Riesgos, bloqueos y dependencias
 
@@ -93,15 +100,14 @@ primeras condicionan M1–M5, no la definición.
 ## Fase en curso y especificaciones SDD activas
 
 - [FASE-00](fases/FASE-00.md) — Fundaciones multiplataforma.
-- [SPEC-001](specs/SPEC-001-fundaciones-tauri.md) — `en-desarrollo`.
+- [SPEC-001](specs/SPEC-001-fundaciones-tauri.md) — `aceptada`.
 - [SPEC-002](specs/SPEC-002-formato-proyecto-importador.md) — `lista-para-desarrollo`.
 
 ## Próximos pasos
 
-1. Instalar `rustup` y comprobar la versión.
-2. Crear el workspace y la ventana Tauri 2 con el frontend Svelte 5.
-3. Añadir el workflow de CI para macOS 15, Windows x64/ARM64 y Linux.
-4. Implementar el formato y el importador con el fixture sintético (SPEC-002).
+1. Iniciar SPEC-002: tipos del dominio, esquema `captioner.json` e importador.
+2. Crear el fixture sintético y las pruebas de ida y vuelta.
+3. Validar con el proyecto real y registrar la evidencia.
 
 ## Historial resumido
 
@@ -112,3 +118,6 @@ primeras condicionan M1–M5, no la definición.
 - 2026-12-04: repositorio `espilber/captioner` público y CI con Actions
   (DEC-006).
 - 2026-12-04: repositorio creado y `main` subido; GitHub CLI autenticado.
+- 2026-12-04: esqueleto Tauri 2 + Svelte 5 compilado y verificado en macOS 15;
+  CI en verde en macOS, Windows x64/ARM64 y Linux.
+- 2026-12-04: SPEC-001 aceptada; M1 cerrado.

@@ -39,9 +39,12 @@ Proyecto inicializado. Sin desarrollo iniciado.
 
 - `PROJECT.md`: definición del proyecto, hitos y decisiones pendientes.
 - `STATUS.md`: estado ejecutivo y seguimiento.
+- `crates/captioner-core/`: dominio Rust puro, sin Tauri.
+- `apps/desktop/`: frontend Svelte 5 + Vite y shell Tauri 2.
 - `docs/`: alcance, decisiones y documentación de desarrollo.
 - `specs/`: especificaciones SDD de los desarrollos.
 - `fases/`: fases del proyecto y su registro de trabajos.
+- `.github/workflows/ci.yml`: matriz macOS 15, Windows x64/ARM64 y Linux.
 
 ## Documentación
 
@@ -49,6 +52,7 @@ Proyecto inicializado. Sin desarrollo iniciado.
 - [Estado](STATUS.md).
 - [Alcance inicial](docs/alcance-inicial.md).
 - [Decisiones](docs/decisiones.md).
+- [Desarrollo](docs/desarrollo.md).
 - [FASE-00 — Fundaciones](fases/FASE-00.md).
 - [SPEC-001 — Fundaciones Tauri 2](specs/SPEC-001-fundaciones-tauri.md).
 - [SPEC-002 — Formato e importador](specs/SPEC-002-formato-proyecto-importador.md).

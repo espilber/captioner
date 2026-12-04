@@ -113,7 +113,7 @@ Propuesta sin fechas; se confirma al cerrar las decisiones pendientes.
 
 | Hito | Resultado | Estado |
 | --- | --- | --- |
-| M1 — Fundaciones multiplataforma | Toolchain y CI en verde en macOS 15, Windows x64/ARM64 y Linux; shell Tauri vacío; formato e importador definidos | Pendiente |
+| M1 — Fundaciones multiplataforma | Toolchain y CI en verde en macOS 15, Windows x64/ARM64 y Linux; shell Tauri vacío; formato e importador definidos | Completado 2026-12-04 |
 | M2 — Núcleo y datos | Geometría, cues, tiempos, ASS, proyectos y presets portados y probados; esquema nuevo, importador de `project.json` v1, fixture sintético y validación con un proyecto real | Pendiente |
 | M3 — Importar y encuadrar | Apertura de vídeo, metadatos, copia al proyecto, previsualización y encuadre en los seis formatos, en las plataformas y arquitecturas soportadas | Pendiente |
 | M4 — Subtítulos | Transcripción local, inspector, tiempos, fuentes y resaltado | Pendiente |
