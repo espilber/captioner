@@ -4,18 +4,18 @@
 
 ## Resumen ejecutivo
 
-La app ya cubre el flujo completo salvo la distribución: importa, encuadra,
-transcribe en local con Whisper, permite editar los tramos y el estilo, y exporta
-MP4 con los subtítulos quemados y la palabra activa en ámbar. La descarga del
-modelo, la transcripción, la edición, el quemado y el CI de las fases anteriores
-están verificados.
+La app cubre el flujo completo en macOS: importa, encuadra, transcribe en local,
+edita los tramos y el estilo, y exporta MP4 con subtítulos quemados. La app de
+macOS ya es autocontenida: lleva FFmpeg y ffprobe LGPL dentro y funciona sin
+FFmpeg en el PATH. Windows y Linux compilan y se empaquetan, pero todavía usan el
+FFmpeg del sistema.
 
 ## Estado general
 
-**Verde.** M1 está cerrado: la base compila y empaqueta en macOS 15, Windows
-x64/ARM64 y Linux, con CI en verde y artefactos descargables. Los riesgos de
-codificadores y transcripción siguen abiertos, pero no bloquean el siguiente
-paso: el formato de proyecto y el importador (SPEC-002).
+**Ámbar.** M1–M5 están cerrados con CI en verde. M6 avanza en macOS, que ya es
+autocontenido, pero Windows y Linux siguen dependiendo de FFmpeg del sistema y no
+hay firma real ni instaladores probados en hardware. La app funciona; lo que
+falta es la entrega completa.
 
 ## Avances desde la última actualización
 
@@ -47,16 +47,20 @@ paso: el formato de proyecto y el importador (SPEC-002).
 - SPEC-007 implementada y aceptada: descarga del modelo, transcripción local,
   editor de tramos, seis fuentes y subtítulos quemados. 3 tramos y 18 palabras
   desde voz real, edición, cancelación y exportación verificadas. M4 cerrado.
+- SPEC-008 iniciada: macOS incluye FFmpeg y ffprobe LGPL, los prefiere al arrancar
+  y exporta sin FFmpeg en el PATH. Añadidos scripts de firma/notarización y
+  documento de distribución.
 
 ## Situación por área
 
 | Área | Situación |
 | --- | --- |
 | Definición | Cerrada para arrancar; quedan decisiones menores en `PROJECT.md` |
-| Dominio | Formatos, datos, geometría, subtítulos, ASS y planes de exportación; 62 pruebas en verde |
-| Interfaz | Barra lateral, pestañas, importar y encuadrar con vídeo real; Subtítulos y Exportar deshabilitadas |
+| Dominio | Formatos, datos, geometría, subtítulos, ASS, exportación y transcripción; 68 pruebas en verde |
+| Interfaz | Importar, Encuadrar, Subtítulos y Exportar operativas en macOS |
 | Uso real | Importar, encuadrar, transcribir, editar subtítulos y exportar funciona en macOS |
-| Entrega | Paquetes para macOS arm64, Windows x64/ARM64 y Linux x64 desde el CI |
+| Entrega | macOS autocontenido con FFmpeg; Windows/Linux con FFmpeg del sistema |
+| Firma | Scripts de macOS listos; sin certificado ni notarización ejecutada |
 | Multimedia | Sin verificar los codificadores de Windows y Linux |
 | Transcripción | Motor recomendado (`whisper-rs`), pendiente de confirmar |
 | Infraestructura | Repositorio público con `main`; CI en verde y artefactos por plataforma |
@@ -71,7 +75,7 @@ paso: el formato de proyecto y el importador (SPEC-002).
 | M3 — Importar y encuadrar | Completado el 2026-12-04 (SPEC-005) |
 | M4 — Subtítulos | Completado el 2026-12-04 (SPEC-007) |
 | M5 — Exportación | Completado el 2026-12-04 (SPEC-006) |
-| M6 — Distribución | Pendiente |
+| M6 — Distribución | En curso; macOS autocontenido, Windows/Linux pendientes de FFmpeg y firma |
 
 ## Acciones y responsables
 
@@ -124,12 +128,14 @@ primeras condicionan M1–M5, no la definición.
 - [SPEC-005](specs/SPEC-005-importar-encuadrar-interfaz.md) — `aceptada`.
 - [SPEC-006](specs/SPEC-006-exportacion-real.md) — `aceptada`.
 - [SPEC-007](specs/SPEC-007-transcripcion-local.md) — `aceptada`.
+- [SPEC-008](specs/SPEC-008-distribucion.md) — `en-desarrollo`.
 
 ## Próximos pasos
 
-1. Abordar M6: empaquetar FFmpeg y las fuentes, firma y distribución.
-2. Verificar los codificadores de Windows y Linux en hardware real.
-3. Probar los instaladores de Windows x64/ARM64 y Linux.
+1. Empaquetar FFmpeg LGPL en Windows x64/ARM64 y Linux, con codificador
+   verificado.
+2. Firmar y notarizar macOS con un certificado real; probar Gatekeeper.
+3. Probar los instaladores en las tres plataformas y cerrar el universal de macOS.
 
 ## Historial resumido
 
@@ -152,3 +158,5 @@ primeras condicionan M1–M5, no la definición.
   progreso y cancelación verificados, CI en verde.
 - 2026-12-04: SPEC-007 aceptada; M4 cerrado. Transcripción, descarga, edición,
   cancelación y quemado verificados; CI en verde en las cuatro entradas.
+- 2026-12-05: M6 iniciado. macOS autocontenido con FFmpeg/ffprobe, licencias,
+  scripts de firma y exportación verificada sin FFmpeg en el PATH.

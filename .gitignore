@@ -16,6 +16,11 @@ coverage/
 
 # Tauri: esquemas y recursos generados
 apps/desktop/src-tauri/gen/
+apps/desktop/src-tauri/bin/*
+!apps/desktop/src-tauri/bin/.gitkeep
+
+# FFmpeg descargado para otras plataformas
+vendor/ffmpeg/cache/
 
 # Distribución y paquetes
 dist/

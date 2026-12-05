@@ -62,6 +62,8 @@ Proyecto inicializado. Sin desarrollo iniciado.
 - [SPEC-005 — Importar y encuadrar en la interfaz](specs/SPEC-005-importar-encuadrar-interfaz.md).
 - [SPEC-006 — Exportación real con FFmpeg](specs/SPEC-006-exportacion-real.md).
 - [SPEC-007 — Transcripción local y edición de subtítulos](specs/SPEC-007-transcripcion-local.md).
+- [SPEC-008 — Distribución multiplataforma](specs/SPEC-008-distribucion.md).
+- [Distribución por plataforma](docs/distribucion.md).
 
 ## Referencia
 

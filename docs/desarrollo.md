@@ -91,6 +91,26 @@ máquina que compila. En macOS vienen con Xcode; en Linux se instalan con
   desactiva GPU para pruebas lentas.
 - El modelo no se versiona y no viaja en el bundle.
 
+
+## Binarios incluidos
+
+`apps/desktop/src-tauri/bin/` contiene lo que se empaqueta en
+`Contents/Resources/bin`:
+
+- macOS: `ffmpeg` LGPL 9.0 con VideoToolbox y libass, y `ffprobe` 9.0. El
+  staging los copia desde `vendor/ffmpeg/macos/`.
+- Windows y Linux: pendiente; la app usa el FFmpeg del sistema.
+
+El staging se ejecuta antes de compilar:
+
+```bash
+npm run stage:ffmpeg --prefix apps/desktop
+```
+
+La app fija `CAPTIONER_FFMPEG` y `CAPTIONER_FFPROBE` al arrancar si encuentra los
+binarios en recursos. Las licencias están en `vendor/ffmpeg/licenses` y viajan en
+el bundle.
+
 ## CI
 
 GitHub Actions compila en `macos-15`, `windows-latest`, `windows-11-arm` y

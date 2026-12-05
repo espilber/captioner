@@ -67,3 +67,8 @@ Fase en curso. Iniciada el 2026-12-04.
   de CI y paquetes para macOS arm64, Windows x64/ARM64 y Linux x64. CI en verde;
   la ventana solo se lanzó en macOS y queda comprobarla en el resto al probar el
   paso Importar.
+- 2026-12-05 SPEC-008: iniciada. macOS incluye FFmpeg 9.0 y ffprobe LGPL en
+  recursos, los prefiere al arrancar y exporta con PATH=/usr/bin:/bin. Añadidos
+  licencias, scripts de firma/notarización y documento de distribución. Windows y
+  Linux siguen con FFmpeg del sistema; pendientes empaquetado, codificadores,
+  firma e instaladores.

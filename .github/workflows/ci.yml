@@ -117,6 +117,19 @@ jobs:
         working-directory: apps/desktop
         run: npm run tauri build -- --target ${{ matrix.target }} --bundles ${{ matrix.bundles }}
 
+      - name: Verificar FFmpeg incluido (macOS)
+        if: matrix.os == 'macos-15'
+        shell: bash
+        run: |
+          BIN="target/${{ matrix.target }}/release/bundle/macos/Captioner.app/Contents/Resources/bin"
+          test -x "$BIN/ffmpeg"
+          test -x "$BIN/ffprobe"
+          "$BIN/ffmpeg" -version | head -1
+          "$BIN/ffprobe" -version | head -1
+          vtool -show-build "$BIN/ffmpeg" | grep -q "minos 15.0"
+          vtool -show-build "$BIN/ffprobe" | grep -q "minos 15.0"
+          test -d "target/${{ matrix.target }}/release/bundle/macos/Captioner.app/Contents/Resources/licenses/ffmpeg"
+
       - name: Subir artefactos
         uses: actions/upload-artifact@v7
         with:
