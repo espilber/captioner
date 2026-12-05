@@ -94,6 +94,11 @@ jobs:
           targets: ${{ matrix.target }}
           components: rustfmt, clippy
 
+      - name: Cache de FFmpeg estático
+        uses: actions/cache@v4
+        with:
+          path: vendor/ffmpeg/cache
+          key: btbn-ffmpeg-9.1-${{ matrix.target }}
       - uses: Swatinem/rust-cache@v2
 
       - name: Instalar dependencias del frontend
@@ -117,6 +122,27 @@ jobs:
         working-directory: apps/desktop
         run: npm run tauri build -- --target ${{ matrix.target }} --bundles ${{ matrix.bundles }}
 
+      - name: Verificar FFmpeg staged
+        shell: bash
+        run: |
+          BIN="apps/desktop/src-tauri/bin"
+          case "${{ matrix.os }}" in
+            windows*) EXT=".exe" ;;
+            *) EXT="" ;;
+          esac
+          "$BIN/ffmpeg$EXT" -version | head -1
+          "$BIN/ffprobe$EXT" -version | head -1
+          if [ "${{ matrix.os }}" = "macos-15" ]; then
+            CODEC="h264_videotoolbox"
+          else
+            CODEC="libopenh264"
+          fi
+          "$BIN/ffmpeg$EXT" -hide_banner -loglevel error -y \
+            -f lavfi -i "testsrc2=size=320x240:rate=10:duration=1" \
+            -c:v "$CODEC" -b:v 300k -an /tmp/captioner-smoke.mp4
+          "$BIN/ffprobe$EXT" -v error -select_streams v:0 \
+            -show_entries stream=codec_name,width,height -of csv=p=0 \
+            /tmp/captioner-smoke.mp4 | grep -q "h264,320,240"
       - name: Verificar FFmpeg incluido (macOS)
         if: matrix.os == 'macos-15'
         shell: bash

@@ -137,6 +137,7 @@ fn run_export(
         None
     };
 
+    let encoder = platform_encoder()?;
     let stem = output_stem(&document.name, document, width);
     let temporary_name = format!(".{stem}.part.mp4");
     let final_name = format!("{stem}.mp4");
@@ -149,7 +150,7 @@ fn run_export(
         width,
         document.export.quality,
         subtitles,
-        platform_encoder(),
+        encoder,
     );
 
     emit(
@@ -424,14 +425,35 @@ pub(crate) fn ffmpeg_binary() -> PathBuf {
         .unwrap_or_else(|| PathBuf::from(name))
 }
 
-fn platform_encoder() -> &'static str {
-    if cfg!(target_os = "macos") {
-        "h264_videotoolbox"
+fn platform_encoder() -> Result<&'static str, String> {
+    let candidates: &[&str] = if cfg!(target_os = "macos") {
+        &["h264_videotoolbox"]
     } else if cfg!(windows) {
-        "h264_mf"
+        &["libopenh264", "h264_mf"]
     } else {
-        "h264_vaapi"
+        &["libopenh264"]
+    };
+    for candidate in candidates {
+        if encoder_available(candidate) {
+            return Ok(candidate);
+        }
     }
+    Err(format!(
+        "no hay codificador H.264 disponible; se esperaba {}",
+        candidates.join(" o ")
+    ))
+}
+
+fn encoder_available(name: &str) -> bool {
+    Command::new(ffmpeg_binary())
+        .args(["-hide_banner", "-encoders"])
+        .output()
+        .map(|output| {
+            String::from_utf8_lossy(&output.stdout)
+                .lines()
+                .any(|line| line.split_whitespace().nth(1) == Some(name))
+        })
+        .unwrap_or(false)
 }
 
 #[cfg(test)]
