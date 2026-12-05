@@ -47,9 +47,9 @@ falta es la entrega completa.
 - SPEC-007 implementada y aceptada: descarga del modelo, transcripción local,
   editor de tramos, seis fuentes y subtítulos quemados. 3 tramos y 18 palabras
   desde voz real, edición, cancelación y exportación verificadas. M4 cerrado.
-- SPEC-008 iniciada: macOS incluye FFmpeg y ffprobe LGPL, los prefiere al arrancar
-  y exporta sin FFmpeg en el PATH. Añadidos scripts de firma/notarización y
-  documento de distribución.
+- SPEC-008 iniciada: macOS incluye FFmpeg y ffprobe LGPL arm64 con mínimo 15,
+  los prefiere al arrancar y exporta sin FFmpeg en el PATH. App de 60 MB,
+  artefacto de 52,4 MB y CI en verde en las cuatro entradas.
 
 ## Situación por área
 
@@ -159,4 +159,5 @@ primeras condicionan M1–M5, no la definición.
 - 2026-12-04: SPEC-007 aceptada; M4 cerrado. Transcripción, descarga, edición,
   cancelación y quemado verificados; CI en verde en las cuatro entradas.
 - 2026-12-05: M6 iniciado. macOS autocontenido con FFmpeg/ffprobe, licencias,
-  scripts de firma y exportación verificada sin FFmpeg en el PATH.
+  scripts de firma y exportación verificada sin FFmpeg en el PATH. CI en verde y
+  bundle comprobado.

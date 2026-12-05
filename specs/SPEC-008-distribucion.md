@@ -106,12 +106,15 @@ Evidencia local del 2026-12-05:
 - Importación y exportación de un MP4 de 640 × 854 con `PATH=/usr/bin:/bin`;
   metadatos y codificación usaron los binarios incluidos.
 - Licencias y recetas en `Resources/licenses/ffmpeg`.
-- CI pendiente de la comprobación del bundle.
+- App de 60 MB; artefacto de macOS de 52,4 MB en el CI.
+- CI en verde en las cuatro entradas
+  ([ejecución 47452420465](https://github.com/espilber/captioner/actions/runs/47452420465)),
+  con la comprobación de `ffmpeg`, `ffprobe`, `minos 15.0` y licencias.
 
 ## Resultado de la validación
 
-macOS validado en local. La aceptación completa queda pendiente de Windows,
-Linux, firma real e instaladores.
+macOS validado en local y en el CI. La aceptación completa queda pendiente de
+Windows, Linux, firma real e instaladores.
 
 ## Desviaciones y decisiones
 

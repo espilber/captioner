@@ -72,3 +72,8 @@ Fase en curso. Iniciada el 2026-12-04.
   licencias, scripts de firma/notarización y documento de distribución. Windows y
   Linux siguen con FFmpeg del sistema; pendientes empaquetado, codificadores,
   firma e instaladores.
+
+- 2026-12-05 SPEC-008: macOS verificado en el CI. Bundle de 60 MB con ffmpeg y
+  ffprobe arm64 mínimo 15, licencias y comprobación de binarios; artefacto de
+  52,4 MB. CI en verde en las cuatro entradas. Quedan Windows, Linux, firma real
+  e instaladores.
