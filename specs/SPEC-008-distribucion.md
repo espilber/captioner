@@ -4,9 +4,9 @@
 
 ## Estado
 
-`en-desarrollo`. macOS es autocontenido y está verificado. Windows y Linux
-compilan y se empaquetan, pero siguen dependiendo del FFmpeg del sistema y no se
-han probado en hardware real.
+`en-validacion`. Las tres plataformas incluyen FFmpeg y ffprobe estáticos, y
+macOS está firmado y notarizado. Quedan la firma de Windows y las pruebas en
+hardware real.
 
 ## Problema y valor esperado
 
@@ -48,11 +48,12 @@ binarios correctos y las licencias entregadas.
   `notarytool`, espera y grapa el ticket.
 - [x] **R5. Bundle comprobado.** El CI de macOS verifica ambos binarios ejecutan
   `-version` y que existen las licencias.
-- [ ] **R6. Windows.** Incluir FFmpeg LGPL x64/ARM64, verificar `h264_mf` o
-  `libopenh264` y firmar los ejecutables.
-- [ ] **R7. Linux.** Incluir FFmpeg LGPL, resolver el codificador H.264 sin GPL y
-  probar el AppImage.
-- [ ] **R8. Instaladores.** Probar `.dmg`, NSIS/MSI y AppImage en hardware real.
+- [x] **R6. Windows.** FFmpeg y ffprobe estáticos LGPL en x64/ARM64;
+  `libopenh264` verificado en el CI.
+- [x] **R7. Linux.** FFmpeg y ffprobe estáticos LGPL; `libopenh264` codifica H.264
+  sin GPL y el CI lo verifica.
+- [ ] **R8. Firma e instaladores.** Firmar Windows con un certificado, probar
+  `.dmg`, NSIS/MSI y AppImage en hardware real.
 
 ## Restricciones y dependencias
 
@@ -82,10 +83,12 @@ binarios correctos y las licencias entregadas.
   `PATH=/usr/bin:/bin`, sin FFmpeg del sistema.
 - [x] El bundle contiene la licencia y los avisos de FFmpeg.
 - [x] El CI de macOS comprueba los binarios incluidos.
-- [ ] Windows x64 y ARM64 exportan con FFmpeg incluido.
-- [ ] Linux x64 exporta con FFmpeg incluido.
-- [ ] La app firmada y notarizada pasa Gatekeeper en otro Mac.
+- [x] Windows x64 y ARM64 empaquetan FFmpeg y el CI codifica H.264 con
+  `libopenh264`.
+- [x] Linux x64 empaqueta FFmpeg y el CI codifica H.264 con `libopenh264`.
+- [x] La app firmada y notarizada pasa Gatekeeper (`Notarized Developer ID`).
 - [ ] Los instaladores se han probado en cada plataforma.
+- [ ] Windows está firmado con un certificado real.
 
 ## Plan de implementación
 
@@ -108,18 +111,27 @@ Evidencia local del 2026-12-05:
 - Licencias y recetas en `Resources/licenses/ffmpeg`.
 - App de 60 MB; artefacto de macOS de 52,4 MB en el CI.
 - CI en verde en las cuatro entradas
-  ([ejecución 47452420465](https://github.com/espilber/captioner/actions/runs/47452420465)),
-  con la comprobación de `ffmpeg`, `ffprobe`, `minos 15.0` y licencias.
+  ([ejecución 47580399370](https://github.com/espilber/captioner/actions/runs/47580399370)),
+  con la comprobación de `ffmpeg`, `ffprobe`, `minos 15.0`, licencias y
+  codificación H.264 real con `libopenh264` en Windows y Linux.
+- Artefactos del CI: macOS 52,4 MB, Windows x64 202,5 MB, Windows ARM64 58,4 MB y
+  Linux 819,8 MB.
+- Firma y notarización de macOS aceptadas con Developer ID `GNDT5E9V4A`;
+  `spctl` devuelve `Notarized Developer ID`.
+- `dist/Captioner-0.1.0-macos-arm64.zip` (25 MB) y
+  `dist/Captioner-0.1.0-macos-arm64.dmg` (28 MB), firmado, notarizado y grapado.
 
 ## Resultado de la validación
 
-macOS validado en local y en el CI. La aceptación completa queda pendiente de
-Windows, Linux, firma real e instaladores.
+Las tres plataformas empaquetan FFmpeg y el CI codifica H.264. macOS está
+firmado y notarizado. La aceptación completa queda pendiente de la firma de
+Windows y de probar los instaladores en hardware real.
 
 ## Desviaciones y decisiones
 
-- macOS usa FFmpeg incluido; Windows y Linux siguen con el del sistema hasta
-  resolver tamaño, DLLs y codificador.
+- Windows y Linux usan FFmpeg estático de BtbN: 132–139 MB por binario y
+  artefactos grandes (Linux 820 MB), a cambio de no depender de DLLs ni del
+  sistema.
 - `ffprobe` se compiló aparte, mínimo y LGPL, porque el FFmpeg original no lo
   incluía.
 - La build universal de macOS queda pendiente: faltan `ffmpeg` y `ffprobe` x86_64.

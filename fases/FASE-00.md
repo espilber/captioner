@@ -77,3 +77,7 @@ Fase en curso. Iniciada el 2026-12-04.
   ffprobe arm64 mínimo 15, licencias y comprobación de binarios; artefacto de
   52,4 MB. CI en verde en las cuatro entradas. Quedan Windows, Linux, firma real
   e instaladores.
+
+- 2026-12-06 SPEC-008: FFmpeg estático en Windows x64/ARM64 y Linux, con smoke de
+  libopenh264 en el CI. macOS firmado con Developer ID, notarizado y grapado;
+  ZIP y DMG generados. Pendientes firma de Windows e instaladores en hardware.

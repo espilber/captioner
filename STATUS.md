@@ -47,9 +47,10 @@ falta es la entrega completa.
 - SPEC-007 implementada y aceptada: descarga del modelo, transcripción local,
   editor de tramos, seis fuentes y subtítulos quemados. 3 tramos y 18 palabras
   desde voz real, edición, cancelación y exportación verificadas. M4 cerrado.
-- SPEC-008 iniciada: macOS incluye FFmpeg y ffprobe LGPL arm64 con mínimo 15,
-  los prefiere al arrancar y exporta sin FFmpeg en el PATH. App de 60 MB,
-  artefacto de 52,4 MB y CI en verde en las cuatro entradas.
+- SPEC-008 avanzada: FFmpeg y ffprobe estáticos LGPL en macOS, Windows x64/ARM64
+  y Linux; el CI codifica H.264 con `libopenh264` en Windows y Linux.
+- macOS firmado con Developer ID, notarizado, grapado y aceptado por Gatekeeper.
+  Generados ZIP (25 MB) y DMG (28 MB) en `dist/`.
 
 ## Situación por área
 
@@ -59,8 +60,8 @@ falta es la entrega completa.
 | Dominio | Formatos, datos, geometría, subtítulos, ASS, exportación y transcripción; 68 pruebas en verde |
 | Interfaz | Importar, Encuadrar, Subtítulos y Exportar operativas en macOS |
 | Uso real | Importar, encuadrar, transcribir, editar subtítulos y exportar funciona en macOS |
-| Entrega | macOS autocontenido con FFmpeg; Windows/Linux con FFmpeg del sistema |
-| Firma | Scripts de macOS listos; sin certificado ni notarización ejecutada |
+| Entrega | FFmpeg estático incluido en macOS, Windows y Linux |
+| Firma | macOS firmado, notarizado y grapado; Windows pendiente de certificado |
 | Multimedia | Sin verificar los codificadores de Windows y Linux |
 | Transcripción | Motor recomendado (`whisper-rs`), pendiente de confirmar |
 | Infraestructura | Repositorio público con `main`; CI en verde y artefactos por plataforma |
@@ -75,7 +76,7 @@ falta es la entrega completa.
 | M3 — Importar y encuadrar | Completado el 2026-12-04 (SPEC-005) |
 | M4 — Subtítulos | Completado el 2026-12-04 (SPEC-007) |
 | M5 — Exportación | Completado el 2026-12-04 (SPEC-006) |
-| M6 — Distribución | En curso; macOS autocontenido, Windows/Linux pendientes de FFmpeg y firma |
+| M6 — Distribución | En curso; FFmpeg incluido en las tres y macOS firmado/notarizado; pendiente firma Windows y hardware |
 
 ## Acciones y responsables
 
@@ -132,10 +133,9 @@ primeras condicionan M1–M5, no la definición.
 
 ## Próximos pasos
 
-1. Empaquetar FFmpeg LGPL en Windows x64/ARM64 y Linux, con codificador
-   verificado.
-2. Firmar y notarizar macOS con un certificado real; probar Gatekeeper.
-3. Probar los instaladores en las tres plataformas y cerrar el universal de macOS.
+1. Firmar Windows con un certificado y publicar instaladores en GitHub o la web.
+2. Probar los instaladores en hardware Windows y Linux.
+3. Cerrar el binario universal de macOS y valorar reducir el tamaño de Linux.
 
 ## Historial resumido
 
@@ -161,3 +161,5 @@ primeras condicionan M1–M5, no la definición.
 - 2026-12-05: M6 iniciado. macOS autocontenido con FFmpeg/ffprobe, licencias,
   scripts de firma y exportación verificada sin FFmpeg en el PATH. CI en verde y
   bundle comprobado.
+- 2026-12-06: FFmpeg estático en Windows/Linux; CI codifica H.264. macOS firmado,
+  notarizado y grapado; ZIP y DMG generados.

@@ -8,7 +8,11 @@ PROFILE="${NOTARY_PROFILE:?define NOTARY_PROFILE}"
 ZIP="$(mktemp -d)/Captioner.zip"
 
 ditto -c -k --keepParent "$APP" "$ZIP"
-xcrun notarytool submit "$ZIP" --keychain-profile "$PROFILE" --wait
+KEYCHAIN_ARGS=()
+if [[ -n "${NOTARY_KEYCHAIN:-}" ]]; then
+  KEYCHAIN_ARGS=(--keychain "$NOTARY_KEYCHAIN")
+fi
+xcrun notarytool submit "$ZIP" --keychain-profile "$PROFILE" "${KEYCHAIN_ARGS[@]}" --wait
 xcrun stapler staple "$APP"
 spctl --assess --type execute --verbose=2 "$APP"
 rm -rf "$(dirname "$ZIP")"
