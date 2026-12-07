@@ -33,7 +33,10 @@ y llevarlo a macOS, Windows y Linux con una base de código Rust.
 
 ## Estado
 
-Proyecto inicializado. Sin desarrollo iniciado.
+Release **`v0.1.0-m6`** publicada: macOS firmado y notarizado; Windows x64/ARM64
+sin firmar; Linux empaquetado sin publicar. M1–M5 cerrados. M6 está en validación
+final por la firma de Windows, las pruebas en hardware real y el universal de
+macOS.
 
 ## Estructura
 

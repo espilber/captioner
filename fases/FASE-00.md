@@ -4,12 +4,19 @@
 
 ## Estado
 
-Fase en curso. Iniciada el 2026-12-04.
+Fase en curso. Iniciada el 2026-12-04. M1–M5 cerrados; M6 en validación
+final con la release `v0.1.0-m6` publicada.
 
 ## Especificaciones incluidas
 
 - SPEC-001 — Fundaciones multiplataforma con Tauri 2
 - SPEC-002 — Formato de proyecto e importador del `project.json` v1
+- SPEC-003 — Geometría, subtítulos y ASS
+- SPEC-004 — Presets y planes de exportación
+- SPEC-005 — Importar y encuadrar en la interfaz
+- SPEC-006 — Exportación real con FFmpeg
+- SPEC-007 — Transcripción local y edición de subtítulos
+- SPEC-008 — Distribución multiplataforma
 
 ## Registro de trabajos
 
@@ -81,3 +88,7 @@ Fase en curso. Iniciada el 2026-12-04.
 - 2026-12-06 SPEC-008: FFmpeg estático en Windows x64/ARM64 y Linux, con smoke de
   libopenh264 en el CI. macOS firmado con Developer ID, notarizado y grapado;
   ZIP y DMG generados. Pendientes firma de Windows e instaladores en hardware.
+- 2026-12-06 SPEC-008: generados los instaladores NSIS de Windows x64/ARM64 y
+  publicada la release `v0.1.0-m6` con macOS firmado y Windows sin firmar, más
+  `SHA256SUMS.txt`. Linux queda empaquetado, pendiente de prueba y publicación.
+  SPEC-008 pasa a `en-validacion`.

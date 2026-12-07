@@ -5,17 +5,19 @@
 ## Resumen ejecutivo
 
 La app cubre el flujo completo en macOS: importa, encuadra, transcribe en local,
-edita los tramos y el estilo, y exporta MP4 con subtítulos quemados. La app de
-macOS ya es autocontenida: lleva FFmpeg y ffprobe LGPL dentro y funciona sin
-FFmpeg en el PATH. Windows y Linux compilan y se empaquetan, pero todavía usan el
-FFmpeg del sistema.
+edita los tramos y el estilo, y exporta MP4 con subtítulos quemados. macOS y
+Windows incluyen FFmpeg estático y funcionan sin FFmpeg en el PATH; Linux también
+empaqueta los binarios. La release pública **v0.1.0-m6** ya está publicada con
+macOS firmado y notarizado y Windows x64/ARM64 sin firmar. Quedan la firma de
+Windows, las pruebas en hardware real y el binario universal de macOS.
 
 ## Estado general
 
-**Ámbar.** M1–M5 están cerrados con CI en verde. M6 avanza en macOS, que ya es
-autocontenido, pero Windows y Linux siguen dependiendo de FFmpeg del sistema y no
-hay firma real ni instaladores probados en hardware. La app funciona; lo que
-falta es la entrega completa.
+**Ámbar.** M1–M5 están cerrados con CI en verde. M6 ha publicado la release
+`v0.1.0-m6` con macOS firmado/notarizado y Windows x64/ARM64 sin firmar; Linux
+está empaquetado pero no publicado. Faltan la firma de Windows, probar los
+instaladores en hardware real y el universal de macOS. La app funciona; lo que
+falta es cerrar la validación de entrega.
 
 ## Avances desde la última actualización
 
@@ -51,6 +53,11 @@ falta es la entrega completa.
   y Linux; el CI codifica H.264 con `libopenh264` en Windows y Linux.
 - macOS firmado con Developer ID, notarizado, grapado y aceptado por Gatekeeper.
   Generados ZIP (25 MB) y DMG (28 MB) en `dist/`.
+- Instaladores NSIS de Windows x64 (87 MB) y ARM64 (58 MB) generados y publicados
+  sin firmar, con `SHA256SUMS.txt` y aviso de SmartScreen.
+- Release pública `v0.1.0-m6` con macOS y Windows:
+  <https://github.com/espilber/captioner/releases/tag/v0.1.0-m6>. Linux queda
+  empaquetado en el CI, pendiente de prueba y publicación.
 
 ## Situación por área
 
@@ -60,12 +67,12 @@ falta es la entrega completa.
 | Dominio | Formatos, datos, geometría, subtítulos, ASS, exportación y transcripción; 68 pruebas en verde |
 | Interfaz | Importar, Encuadrar, Subtítulos y Exportar operativas en macOS |
 | Uso real | Importar, encuadrar, transcribir, editar subtítulos y exportar funciona en macOS |
-| Entrega | FFmpeg estático incluido en macOS, Windows y Linux |
+| Entrega | Release `v0.1.0-m6` con macOS y Windows; Linux empaquetado sin publicar |
 | Firma | macOS firmado, notarizado y grapado; Windows pendiente de certificado |
-| Multimedia | Sin verificar los codificadores de Windows y Linux |
-| Transcripción | Motor recomendado (`whisper-rs`), pendiente de confirmar |
+| Multimedia | H.264 con VideoToolbox en macOS y `libopenh264` en Windows/Linux; verificado en CI, hardware pendiente |
+| Transcripción | `whisper-rs` con Large v3 Turbo; implementado y cerrado (SPEC-007) |
 | Infraestructura | Repositorio público con `main`; CI en verde y artefactos por plataforma |
-| Compatibilidad | macOS 15 (Apple Silicon; universal en M6) y Windows x64/ARM64 decididos; Linux pendiente |
+| Compatibilidad | macOS 15 Apple Silicon, Windows x64/ARM64 y Linux x64; universal de macOS y hardware Linux pendientes |
 
 ## Hitos y entregables
 
@@ -76,7 +83,7 @@ falta es la entrega completa.
 | M3 — Importar y encuadrar | Completado el 2026-12-04 (SPEC-005) |
 | M4 — Subtítulos | Completado el 2026-12-04 (SPEC-007) |
 | M5 — Exportación | Completado el 2026-12-04 (SPEC-006) |
-| M6 — Distribución | En curso; FFmpeg incluido en las tres y macOS firmado/notarizado; pendiente firma Windows y hardware |
+| M6 — Distribución | Casi completado: release `v0.1.0-m6` publicada; pendientes firma Windows, pruebas en hardware y universal de macOS |
 
 ## Acciones y responsables
 
@@ -84,40 +91,44 @@ falta es la entrega completa.
 | --- | --- | --- |
 | Aprobar SPEC-001 y SPEC-002 | David | Hecho 2026-12-04 |
 | Crear `espilber/captioner` (público) y subir el primer commit | David | Hecho 2026-12-04 |
-| Instalar Rust y Node LTS de referencia | Por definir | Pendiente |
-| Confirmar repositorio y CI | Por definir | Pendiente |
-| Definir el fixture sintético del importador | Por definir | Pendiente |
-| Preparar el binario universal de macOS (M6) | Por definir | Pendiente |
-| Portar geometría de recorte y modelos de subtítulos | Por definir | Pendiente |
+| Publicar la release `v0.1.0-m6` | David | Hecho 2026-12-06 |
+| Probar los instaladores de Windows y Linux en hardware | Por definir | Pendiente |
+| Decidir firma de Windows (OV) o mantener sin firmar | David | Pendiente |
+| Preparar el binario universal de macOS | Por definir | Pendiente |
+| Publicar Linux y cerrar SPEC-008 | Por definir | Pendiente |
 
 ## Riesgos, bloqueos y dependencias
 
-- **RISK-001. Licencias de codificadores.** Windows y Linux no tienen un
-  equivalente directo a VideoToolbox; una elección con GPL impediría distribuir
-  la app como binario cerrado. Mitigación: verificar Media Foundation y VAAPI
-  antes de cerrar la exportación.
+- **RISK-001. Licencias de codificadores.** Resuelto con `libopenh264` en
+  Windows/Linux y VideoToolbox en macOS, sin GPL. Queda revisar los avisos que
+  viajan con el bundle.
 - **RISK-002. Paridad del importador.** Una pérdida sutil de tiempos o textos
-  invalida proyectos reales. Mitigación: SPEC-002 con fixture y comparación
-  exacta.
-- **Dependencia. Toolchain.** Sin Rust instalado no empieza M1.
-- **RISK-003. Windows ARM64.** El runner, WebView2 ARM64 y los builds de FFmpeg
-  para ARM64 no están verificados. Mitigación: compilar en cruz al principio y
-  probar en hardware ARM64 antes de cerrar M5.
+  invalida proyectos reales. Mitigación aplicada: SPEC-002 con fixture y
+  comparación exacta; validado con 29 tramos y 180 palabras.
+- **RISK-003. Windows ARM64.** El CI compila y empaqueta, pero no se ha probado
+  en hardware ARM64 ni con WebView2 real. Mitigación: probar el instalador en un
+  equipo Windows 11 ARM64.
 - **RISK-004. macOS 15.** El webview de Sequoia es más antiguo que el del Mac de
   desarrollo; hay que probar reproducción y CSS en el suelo, no solo en local.
-- **RISK-005. Universal de macOS.** En M6 hay que unir las dos arquitecturas y
-  disponer de FFmpeg universal y firma válida para ambas; se probará en Intel.
-- **Dependencia. Workflow de CI.** El repositorio ya existe, pero no hay
-  workflow hasta que se implemente SPEC-001; de momento no se ejecuta nada.
-- **Dependencia. Runner ARM64 de Windows.** `windows-11-arm` existe, pero hay que
-  comprobar que está disponible para el tipo de repositorio elegido.
-- **Dependencia. FFmpeg LGPL por plataforma.** Aún no hay builds elegidas.
+- **RISK-005. Universal de macOS.** `ffmpeg` y `ffprobe` siguen siendo arm64;
+  falta compilar x86_64, unir con `lipo` y firmar el universal.
+- **Dependencia. Firma de Windows.** Sin certificado OV/EV o Azure Trusted
+  Signing, SmartScreen avisará hasta ganar reputación.
+- **Dependencia. Hardware de prueba.** No hay validación en Windows ni Linux
+  reales; el CI solo verifica compilación, empaquetado y codificación.
 
 ## Decisiones pendientes
 
-Las de `PROJECT.md`: motor de transcripción, empaquetado de FFmpeg, codificador
-por plataforma, CI, distribución, sistema mínimo e identidad visual. Las cuatro
-primeras condicionan M1–M5, no la definición.
+- **Firma de Windows:** mantener la release sin firmar (situación actual) o
+  comprar un certificado OV en PFX (~200–400 €/año) y reemplazar los assets.
+- **Hardware de prueba:** qué equipos Windows x64/ARM64 y qué distribución Linux
+  se usan para validar los instaladores.
+- **Universal de macOS:** cuándo compilar x86_64 y unir `ffmpeg`/`ffprobe` con
+  `lipo`; el runner Intel de Actions está disponible hasta 2027.
+- **Linux:** publicar AppImage y/o `.deb`, con su SHA-256, y decidir si se
+  reduce el tamaño del artefacto.
+- **Identidad visual restante:** qué se conserva del diseño original además del
+  acento ámbar y los cuatro pasos.
 
 ## Fase en curso y especificaciones SDD activas
 
@@ -129,13 +140,15 @@ primeras condicionan M1–M5, no la definición.
 - [SPEC-005](specs/SPEC-005-importar-encuadrar-interfaz.md) — `aceptada`.
 - [SPEC-006](specs/SPEC-006-exportacion-real.md) — `aceptada`.
 - [SPEC-007](specs/SPEC-007-transcripcion-local.md) — `aceptada`.
-- [SPEC-008](specs/SPEC-008-distribucion.md) — `en-desarrollo`.
+- [SPEC-008](specs/SPEC-008-distribucion.md) — `en-validacion`.
 
 ## Próximos pasos
 
-1. Firmar Windows con un certificado y publicar instaladores en GitHub o la web.
-2. Probar los instaladores en hardware Windows y Linux.
-3. Cerrar el binario universal de macOS y valorar reducir el tamaño de Linux.
+1. Probar los instaladores de Windows x64/ARM64 y el paquete de Linux en hardware real.
+2. Decidir la firma de Windows; si se compra OV, firmar y reemplazar los assets.
+3. Preparar el binario universal de macOS y firmarlo.
+4. Publicar Linux (AppImage/`.deb`) con su SHA-256.
+5. Cerrar SPEC-008 y M6 con la evidencia de hardware.
 
 ## Historial resumido
 
@@ -163,3 +176,5 @@ primeras condicionan M1–M5, no la definición.
   bundle comprobado.
 - 2026-12-06: FFmpeg estático en Windows/Linux; CI codifica H.264. macOS firmado,
   notarizado y grapado; ZIP y DMG generados.
+- 2026-12-06: release pública `v0.1.0-m6` con macOS y Windows x64/ARM64;
+  instaladores de Windows sin firmar y aviso de SmartScreen documentado.

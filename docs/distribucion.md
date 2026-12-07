@@ -6,10 +6,10 @@
 
 | Plataforma | App | FFmpeg incluido | Firma | Instalador probado |
 | --- | --- | --- | --- | --- |
-| macOS 15 arm64 | Sí | Sí, estático LGPL | Developer ID + notarizada y grapada | `.app` y `.dmg` locales |
-| Windows x64 | Sí | Sí, estático LGPL | Pendiente de certificado | No |
-| Windows ARM64 | Sí | Sí, estático LGPL | Pendiente de certificado | No |
-| Linux x64 | Sí | Sí, estático LGPL | No aplica | No |
+| macOS 15 arm64 | Sí | Sí, estático LGPL | Developer ID + notarizada y grapada | DMG/ZIP publicados; `.app` local |
+| Windows x64 | Sí | Sí, estático LGPL | Pendiente de certificado | Instalador NSIS publicado sin firmar; hardware no |
+| Windows ARM64 | Sí | Sí, estático LGPL | Pendiente de certificado | Instalador NSIS publicado sin firmar; hardware no |
+| Linux x64 | Sí | Sí, estático LGPL | No aplica | Empaquetado, sin publicar |
 
 Los tres sistemas empaquetan FFmpeg y ffprobe. macOS usa VideoToolbox; Windows y
 Linux usan `libopenh264` como codificador H.264 software, verificado en el CI.
@@ -50,6 +50,20 @@ Artefactos locales:
 El `ffmpeg` y `ffprobe` incluidos son arm64. El universal (arm64 + x86_64) sigue
 pendiente: hay que compilar x86_64 y unir con `lipo`.
 
+## Release v0.1.0-m6
+
+Publicada el 2026-12-06:
+<https://github.com/espilber/captioner/releases/tag/v0.1.0-m6>
+
+Incluye:
+
+- `Captioner-0.1.0-macos-arm64.dmg` y `.zip` (firmados y notarizados).
+- `Captioner-0.1.0-windows-x64-setup.exe` (sin firmar).
+- `Captioner-0.1.0-windows-arm64-setup.exe` (sin firmar).
+- `SHA256SUMS.txt`.
+
+Linux no se incluye todavía.
+
 ## Windows
 
 Windows no necesita tienda: se distribuye como `.exe`/`.msi` desde GitHub
@@ -77,8 +91,12 @@ principio hace falta:
 4. Publicar el instalador en GitHub Releases o en la web, con su SHA-256.
 
 Sin certificado, el instalador funciona pero SmartScreen mostrará un aviso hasta
-que gane reputación; conviene publicar el SHA-256 y explicarlo. Una EV evita
-buena parte de ese periodo de reputación. No hace falta Microsoft Store.
+que gane reputación; conviene publicar el SHA-256 y explicarlo. Microsoft ya no
+da trato preferente a los certificados EV, así que un OV es suficiente y más
+barato. No hace falta Microsoft Store.
+
+Estado actual: los instaladores de Windows están publicados **sin firmar** en la
+release `v0.1.0-m6`, con el aviso de SmartScreen en las notas.
 
 Firma recomendada: SHA-256, timestamp de DigiCert y verificación con
 `signtool verify /pa`. La firma debe hacerse después de empaquetar y antes de
@@ -90,8 +108,9 @@ El AppImage y el `.deb` incluyen FFmpeg y ffprobe estáticos. `libopenh264`
 codifica H.264 en software, sin GPL. El artefacto del CI ronda los 820 MB porque
 los binarios estáticos de BtbN pesan 139 MB cada uno.
 
-Pendiente: probar el AppImage en una distribución real y publicar el SHA-256. No
-hay firma de código como en macOS o Windows.
+Pendiente: probar el AppImage en una distribución real, decidir si se publica
+también un `.deb` y añadirlo a la release con su SHA-256. No hay firma de código
+como en macOS o Windows.
 
 ## Licencias
 

@@ -4,9 +4,10 @@
 
 ## Estado
 
-`en-validacion`. Las tres plataformas incluyen FFmpeg y ffprobe estáticos, y
-macOS está firmado y notarizado. Quedan la firma de Windows y las pruebas en
-hardware real.
+`en-validacion`. Las tres plataformas incluyen FFmpeg y ffprobe estáticos,
+macOS está firmado y notarizado, y la release `v0.1.0-m6` está publicada con
+macOS y Windows. Quedan la firma de Windows, las pruebas en hardware real, el
+universal de macOS y publicar Linux.
 
 ## Problema y valor esperado
 
@@ -29,8 +30,8 @@ binarios correctos y las licencias entregadas.
 
 **Excluye:**
 
-- Empaquetar FFmpeg en Windows y Linux (pendiente).
-- Certificados y credenciales reales de firma.
+- Certificado de firma de Windows y firma de los instaladores.
+- Pruebas en hardware Windows y Linux.
 - Actualizaciones automáticas.
 - Binario universal de macOS: ambos helpers son arm64; falta x86_64 y `lipo`.
 - Modelo de voz dentro del bundle: se descarga aparte.
@@ -52,8 +53,9 @@ binarios correctos y las licencias entregadas.
   `libopenh264` verificado en el CI.
 - [x] **R7. Linux.** FFmpeg y ffprobe estáticos LGPL; `libopenh264` codifica H.264
   sin GPL y el CI lo verifica.
-- [ ] **R8. Firma e instaladores.** Firmar Windows con un certificado, probar
-  `.dmg`, NSIS/MSI y AppImage en hardware real.
+- [ ] **R8. Firma e instaladores.** Instaladores NSIS de Windows x64/ARM64
+  generados y publicados; falta firmarlos y probar `.dmg`, NSIS y AppImage en
+  hardware real.
 
 ## Restricciones y dependencias
 
@@ -120,12 +122,18 @@ Evidencia local del 2026-12-05:
   `spctl` devuelve `Notarized Developer ID`.
 - `dist/Captioner-0.1.0-macos-arm64.zip` (25 MB) y
   `dist/Captioner-0.1.0-macos-arm64.dmg` (28 MB), firmado, notarizado y grapado.
+- Instaladores NSIS `Captioner-0.1.0-windows-x64-setup.exe` (87 MB) y
+  `Captioner-0.1.0-windows-arm64-setup.exe` (58 MB), sin firmar.
+- Release pública `v0.1.0-m6`:
+  <https://github.com/espilber/captioner/releases/tag/v0.1.0-m6>, con macOS,
+  Windows y `SHA256SUMS.txt`. Linux no se publica todavía.
 
 ## Resultado de la validación
 
 Las tres plataformas empaquetan FFmpeg y el CI codifica H.264. macOS está
-firmado y notarizado. La aceptación completa queda pendiente de la firma de
-Windows y de probar los instaladores en hardware real.
+firmado y notarizado, y la release `v0.1.0-m6` ya está publicada con macOS y
+Windows. La aceptación completa queda pendiente de la firma de Windows, de probar
+los instaladores en hardware real, del universal de macOS y de publicar Linux.
 
 ## Desviaciones y decisiones
 
@@ -135,3 +143,7 @@ Windows y de probar los instaladores en hardware real.
 - `ffprobe` se compiló aparte, mínimo y LGPL, porque el FFmpeg original no lo
   incluía.
 - La build universal de macOS queda pendiente: faltan `ffmpeg` y `ffprobe` x86_64.
+- Los instaladores de Windows se publican sin firmar: SmartScreen avisará hasta
+  ganar reputación. Se documenta el SHA-256 y el paso «Ejecutar de todas formas».
+- Linux se empaqueta en el CI pero no se publica en `v0.1.0-m6`; falta probarlo
+  en una distribución real y decidir AppImage y/o `.deb`.

@@ -99,10 +99,9 @@ requiera.
 - **Repositorio y CI.** El código vive en `github.com/espilber/captioner`
   (público) y se compila con GitHub Actions en macOS 15, Windows x64/ARM64 y
   Linux.
-- **Toolchain.** En este Mac no hay Rust instalado a fecha de hoy
-  (`rustc`/`cargo` no están en el PATH); sí hay Node 26 y FFmpeg. Instalar
-  Rust y preparar compilación en Windows y Linux es requisito previo al primer
-  código.
+- **Toolchain.** Rust está instalado (1.100.1) y Node 26 está disponible. El CI
+  compila en macOS 15, Windows x64/ARM64 y Linux; la compilación local se hace en
+  el Mac mini.
 - **Dependencias externas.** Builds de FFmpeg LGPL por plataforma, modelo de
   voz compatible con el motor elegido y, si se adopta, webview del sistema para
   la interfaz.
@@ -114,11 +113,11 @@ Propuesta sin fechas; se confirma al cerrar las decisiones pendientes.
 | Hito | Resultado | Estado |
 | --- | --- | --- |
 | M1 — Fundaciones multiplataforma | Toolchain y CI en verde en macOS 15, Windows x64/ARM64 y Linux; shell Tauri vacío; formato e importador definidos | Completado 2026-12-04 |
-| M2 — Núcleo y datos | Geometría, cues, tiempos, ASS, proyectos y presets portados y probados; esquema nuevo, importador de `project.json` v1, fixture sintético y validación con un proyecto real | Pendiente |
-| M3 — Importar y encuadrar | Apertura de vídeo, metadatos, copia al proyecto, previsualización y encuadre en los seis formatos, en las plataformas y arquitecturas soportadas | Pendiente |
-| M4 — Subtítulos | Transcripción local, inspector, tiempos, fuentes y resaltado | Pendiente |
-| M5 — Exportación | MP4 con las tablas de la 0.2.0, progreso, cancelación y póster, por plataforma | Pendiente |
-| M6 — Distribución | Binario universal de macOS (Apple Silicon + Intel), empaquetado, firma y notarización donde aplique; paridad verificada en macOS 15, Windows x64/ARM64 y Linux | Pendiente |
+| M2 — Núcleo y datos | Geometría, cues, tiempos, ASS, proyectos y presets portados y probados; esquema nuevo, importador de `project.json` v1, fixture sintético y validación con un proyecto real | Completado 2026-12-04 |
+| M3 — Importar y encuadrar | Apertura de vídeo, metadatos, copia al proyecto, previsualización y encuadre en los seis formatos, en las plataformas y arquitecturas soportadas | Completado 2026-12-04 |
+| M4 — Subtítulos | Transcripción local, inspector, tiempos, fuentes y resaltado | Completado 2026-12-04 |
+| M5 — Exportación | MP4 con las tablas de la 0.2.0, progreso, cancelación y póster, por plataforma | Completado 2026-12-04 |
+| M6 — Distribución | Binario universal de macOS (Apple Silicon + Intel), empaquetado, firma y notarización donde aplique; paridad verificada en macOS 15, Windows x64/ARM64 y Linux | En validación: release `v0.1.0-m6` publicada; pendientes firma Windows, hardware y universal |
 
 ## Criterios generales de aceptación
 
@@ -156,27 +155,22 @@ confirmarse pasarán a `docs/decisiones.md` con su identificador `DEC-xxx`.
 
 | Decisión | Recomendación | Motivo |
 | --- | --- | --- |
-| Motor de transcripción | `whisper-rs` (whisper.cpp) con modelo Large v3 en GGML; cuantización y tamaño a medir | Es la vía local y multiplataforma más directa; WhisperKit es solo Apple |
-| Empaquetado de FFmpeg | Binario estático LGPL por plataforma, incluido y firmado con la app | Mantiene la autocontención y evita GPL |
-| Codificador de vídeo por plataforma | VideoToolbox en macOS; Media Foundation en Windows y VAAPI en Linux, con alternativa por verificar | No hay un equivalente único; hay que comprobar calidad, disponibilidad y licencia de cada uno |
-| Estrategia de migración | Portar módulo a módulo con pruebas de paridad, reutilizando los casos de `CaptionerKit` | Permite validar contra la 0.2.0 sin esperar a una reescritura completa |
-| Distribución y firma | Sin firmar al principio; Developer ID y notarización en macOS, firma en Windows y paquete en Linux al publicar | No condiciona el desarrollo, pero sí la entrega a terceros |
-| Linux | Definir distribución y arquitecturas | macOS 15, Mac universal en M6 y Windows x64/ARM64 ya están decididos (DEC-005); solo queda Linux |
+| Firma de Windows | Mantener la release sin firmar o comprar un certificado OV en PFX (~200–400 €/año) | Sin certificado SmartScreen avisa; Microsoft ya no da ventaja al EV |
+| Hardware de prueba | Definir equipos Windows x64/ARM64 y distribución Linux para validar los instaladores | El CI solo verifica compilación y empaquetado |
+| Universal de macOS | Compilar `ffmpeg`/`ffprobe` x86_64 y unir con `lipo`, con firma válida para ambas | Los helpers actuales son solo arm64; el runner Intel está disponible hasta 2027 |
+| Linux | Publicar AppImage y/o `.deb` con SHA-256, o reducir el tamaño del artefacto | El paquete actual ronda 820 MB y no está publicado |
 | Identidad visual de la interfaz nueva | Mantener el acento ámbar `#FFC857` y la estructura de cuatro pasos; definir el resto al reescribir la UI | Hay paridad de flujo, no de aspecto; conviene decidir qué se conserva antes de maquetar |
 
 ## Próximo hito
 
-M1 — Fundaciones multiplataforma, definido en
-[SPEC-001](specs/SPEC-001-fundaciones-tauri.md) y
-[SPEC-002](specs/SPEC-002-formato-proyecto-importador.md) (ambas en `borrador`).
-En corto:
+M6 — Distribución, definido en
+[SPEC-008](specs/SPEC-008-distribucion.md). La release `v0.1.0-m6` ya está
+publicada con macOS y Windows. En corto:
 
-1. Aprobar las dos especificaciones.
-2. Instalar Rust (`rustup`); Node 26 ya está disponible.
-3. Crear el workspace, la app Tauri 2 y el frontend Svelte 5.
-4. Montar la CI de macOS, Windows y Linux y verificar el paquete en las tres.
-5. Implementar `captioner.json` y el importador con el proyecto real como
-   validación.
+1. Probar los instaladores de Windows x64/ARM64 y Linux en hardware real.
+2. Decidir la firma de Windows y, si se compra OV, reemplazar los assets.
+3. Preparar y firmar el binario universal de macOS.
+4. Publicar Linux y cerrar SPEC-008.
 
 ## Documentación
 
