@@ -256,7 +256,7 @@ dependencies = [
 
 [[package]]
 name = "captioner-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "serde",
@@ -269,7 +269,7 @@ dependencies = [
 
 [[package]]
 name = "captioner-desktop"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "captioner-core",
  "chrono",
