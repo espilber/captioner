@@ -179,5 +179,7 @@ falta es cerrar la validación de entrega.
 - 2026-12-09: 0.1.1. La pestaña Subtítulos previsualiza el vídeo con el encuadre
   del proyecto y la palabra activa en ámbar; release publicada para macOS y
   Windows.
+- 2026-12-09: 0.1.2. Previsualización más grande, lista de tramos reducida y
+  controles con icono de reproducción/pausa. Release publicada.
 - 2026-12-06: release pública `v0.1.0-m6` con macOS y Windows x64/ARM64;
   instaladores de Windows sin firmar y aviso de SmartScreen documentado.
