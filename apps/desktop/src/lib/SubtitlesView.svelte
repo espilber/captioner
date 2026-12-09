@@ -470,8 +470,22 @@
             {/if}
           </div>
           <div class="subs-controls">
-            <button onclick={togglePlay}>
-              {playing ? "Pausar" : "Reproducir"}
+            <button
+              class="play-button"
+              aria-label={playing ? "Pausar" : "Reproducir"}
+              title={playing ? "Pausar" : "Reproducir"}
+              onclick={togglePlay}
+            >
+              {#if playing}
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+                  <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+                </svg>
+              {:else}
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 5.5v13l11-6.5z"></path>
+                </svg>
+              {/if}
             </button>
             <input
               type="range"
