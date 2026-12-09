@@ -92,3 +92,8 @@ final con la release `v0.1.0-m6` publicada.
   publicada la release `v0.1.0-m6` con macOS firmado y Windows sin firmar, más
   `SHA256SUMS.txt`. Linux queda empaquetado, pendiente de prueba y publicación.
   SPEC-008 pasa a `en-validacion`.
+
+- 2026-12-09 SPEC-008 / 0.1.1: corregida la pestaña de Subtítulos. La
+  previsualización usa el recorte del proyecto, la fuente y el tamaño elegidos, y
+  resalta la palabra activa; controles propios. macOS firmado, notarizado y
+  grapado; Windows sin firmar. Release v0.1.1 publicada.

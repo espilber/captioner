@@ -176,5 +176,8 @@ falta es cerrar la validación de entrega.
   bundle comprobado.
 - 2026-12-06: FFmpeg estático en Windows/Linux; CI codifica H.264. macOS firmado,
   notarizado y grapado; ZIP y DMG generados.
+- 2026-12-09: 0.1.1. La pestaña Subtítulos previsualiza el vídeo con el encuadre
+  del proyecto y la palabra activa en ámbar; release publicada para macOS y
+  Windows.
 - 2026-12-06: release pública `v0.1.0-m6` con macOS y Windows x64/ARM64;
   instaladores de Windows sin firmar y aviso de SmartScreen documentado.
