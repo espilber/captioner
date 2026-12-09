@@ -120,10 +120,10 @@ Evidencia local del 2026-12-05:
   Linux 819,8 MB.
 - Firma y notarización de macOS aceptadas con Developer ID `GNDT5E9V4A`;
   `spctl` devuelve `Notarized Developer ID`.
-- `dist/Captioner-0.1.1-macos-arm64.zip` (25 MB) y
-  `dist/Captioner-0.1.1-macos-arm64.dmg` (28 MB), firmado, notarizado y grapado.
-- Instaladores NSIS `Captioner-0.1.1-windows-x64-setup.exe` (87 MB) y
-  `Captioner-0.1.1-windows-arm64-setup.exe` (58 MB), sin firmar.
+- `dist/Captioner-0.1.2-macos-arm64.zip` (25 MB) y
+  `dist/Captioner-0.1.2-macos-arm64.dmg` (28 MB), firmado, notarizado y grapado.
+- Instaladores NSIS `Captioner-0.1.2-windows-x64-setup.exe` (87 MB) y
+  `Captioner-0.1.2-windows-arm64-setup.exe` (58 MB), sin firmar.
 - Release pública `v0.1.0-m6`:
   <https://github.com/espilber/captioner/releases/tag/v0.1.0-m6>, con macOS,
   Windows y `SHA256SUMS.txt`. Linux no se publica todavía.

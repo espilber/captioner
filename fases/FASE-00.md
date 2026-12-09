@@ -97,3 +97,7 @@ final con la release `v0.1.0-m6` publicada.
   previsualización usa el recorte del proyecto, la fuente y el tamaño elegidos, y
   resalta la palabra activa; controles propios. macOS firmado, notarizado y
   grapado; Windows sin firmar. Release v0.1.1 publicada.
+
+- 2026-12-09 0.1.2: previsualización de Subtítulos más grande, lista de tramos
+  reducida y botón de reproducción con icono triángulo/pausa. macOS firmado,
+  notarizado y grapado; Windows sin firmar. Release v0.1.2 publicada.

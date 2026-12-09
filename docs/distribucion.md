@@ -44,8 +44,8 @@ responde `Notarized Developer ID`.
 
 Artefactos locales:
 
-- `dist/Captioner-0.1.1-macos-arm64.zip` (25 MB).
-- `dist/Captioner-0.1.1-macos-arm64.dmg` (28 MB), firmado, notarizado y grapado.
+- `dist/Captioner-0.1.2-macos-arm64.zip` (25 MB).
+- `dist/Captioner-0.1.2-macos-arm64.dmg` (28 MB), firmado, notarizado y grapado.
 
 El `ffmpeg` y `ffprobe` incluidos son arm64. El universal (arm64 + x86_64) sigue
 pendiente: hay que compilar x86_64 y unir con `lipo`.
@@ -57,9 +57,9 @@ Publicada el 2026-12-06:
 
 Incluye:
 
-- `Captioner-0.1.1-macos-arm64.dmg` y `.zip` (firmados y notarizados).
-- `Captioner-0.1.1-windows-x64-setup.exe` (sin firmar).
-- `Captioner-0.1.1-windows-arm64-setup.exe` (sin firmar).
+- `Captioner-0.1.2-macos-arm64.dmg` y `.zip` (firmados y notarizados).
+- `Captioner-0.1.2-windows-x64-setup.exe` (sin firmar).
+- `Captioner-0.1.2-windows-arm64-setup.exe` (sin firmar).
 - `SHA256SUMS.txt`.
 
 Linux no se incluye todavía.
