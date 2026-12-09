@@ -45,6 +45,7 @@ pub fn run() {
             project::list_recent,
             project::remove_recent,
             project::project_is_readable,
+            project::font_path,
             export::export_project,
             export::cancel_export,
             export::reveal_export,

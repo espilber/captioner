@@ -45,6 +45,10 @@ export function videoUrl(path: string): string {
   return convertFileSrc(path);
 }
 
+export function fontPath(font: string): Promise<string> {
+  return invoke("font_path", { font });
+}
+
 export function exportProject(
   folder: string,
   document: ProjectDocument,

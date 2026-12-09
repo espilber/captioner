@@ -367,6 +367,34 @@ fn unique_folder(parent: &Path, name: &str) -> PathBuf {
     candidate
 }
 
+/// Devuelve la ruta del TTF incluido para una fuente de subtítulos.
+#[tauri::command]
+pub fn font_path(app: AppHandle, font: String) -> Result<String, String> {
+    let file = match font.as_str() {
+        "carter-one" => "CarterOne.ttf",
+        "anton" => "Anton-Regular.ttf",
+        "bebas-neue" => "BebasNeue-Regular.ttf",
+        "barlow-condensed" => "BarlowCondensed-SemiBold.ttf",
+        "montserrat" => "Montserrat-Bold.ttf",
+        "lora" => "Lora-Bold.ttf",
+        other => return Err(format!("fuente desconocida: {other}")),
+    };
+    if let Ok(resources) = app.path().resource_dir() {
+        let candidate = resources.join("fonts").join(file);
+        if candidate.exists() {
+            return Ok(candidate.display().to_string());
+        }
+    }
+    let development = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../assets/fonts")
+        .join(file);
+    if development.exists() {
+        Ok(development.display().to_string())
+    } else {
+        Err(format!("no se encuentra la fuente {file}"))
+    }
+}
+
 /// Comprueba que la carpeta contiene un proyecto legible.
 #[tauri::command]
 pub fn project_is_readable(folder: String) -> bool {

@@ -37,7 +37,7 @@ function normalize(text: string): string {
   return text.split(/\s+/).filter(Boolean).join(" ");
 }
 
-function isPunctuation(word: string): boolean {
+export function isPunctuation(word: string): boolean {
   return ".,;:!?%)]}»”’…".includes(word[0] ?? "");
 }
 

@@ -1,13 +1,16 @@
 <script lang="ts">
   import { onMount } from "svelte";
+  import { convertFileSrc } from "@tauri-apps/api/core";
   import { listen } from "@tauri-apps/api/event";
   import {
     cancelTranscription,
     downloadModel,
+    fontPath,
     modelStatus,
     transcribeProject,
     videoUrl,
   } from "../lib/api";
+  import { canvasSize, cropGeometry } from "../lib/geometry";
   import { FONTS } from "../lib/types";
   import type {
     CaptionerFont,
@@ -17,6 +20,7 @@
     TranscribeProgress,
   } from "../lib/types";
   import {
+    isPunctuation,
     parseTimecode,
     redistributeWords,
     retimeWords,
@@ -38,6 +42,13 @@
   let language = $state("es");
   let videoEl = $state<HTMLVideoElement | null>(null);
   let stops: (() => void)[] = [];
+  let playerAreaW = $state(0);
+  let playerAreaH = $state(0);
+  let playing = $state(false);
+  let currentTime = $state(0);
+  let duration = $state(0);
+  let fontFamily = $state("system-ui");
+  const loadedFonts = new Set<string>();
 
   const cues = $derived(project.document.subtitles.cues);
   const hasCues = $derived(cues.length > 0);
@@ -45,6 +56,85 @@
     model?.path.split(/[\\/]/).pop() ?? "Large v3 Turbo",
   );
   const subtitleStyle = $derived(project.document.subtitles);
+  const info = $derived(project.info);
+  const frame = $derived(project.document.frame);
+  const canvas = $derived(canvasSize(frame.format));
+  const geometry = $derived(
+    info
+      ? cropGeometry(
+          { width: info.width, height: info.height },
+          canvas,
+          frame.zoom,
+          { x: frame.centerX, y: frame.centerY },
+        )
+      : null,
+  );
+  const preview = $derived.by(() => {
+    if (!geometry) return { width: 0, height: 0, factor: 1 };
+    const aspect = canvas.width / canvas.height;
+    const maxW = Math.max(playerAreaW - 32, 0);
+    const maxH = Math.max(playerAreaH - 88, 0);
+    const width = Math.max(0, Math.min(maxW, maxH * aspect));
+    return { width, height: width / aspect, factor: width / canvas.width };
+  });
+  const videoStyle = $derived.by(() => {
+    if (!geometry || preview.width === 0) return "display:none";
+    const width = geometry.displaySize.width * preview.factor;
+    const height = geometry.displaySize.height * preview.factor;
+    const left =
+      preview.width / 2 +
+      geometry.videoOffset.width * preview.factor -
+      width / 2;
+    const top =
+      preview.height / 2 +
+      geometry.videoOffset.height * preview.factor -
+      height / 2;
+    return `width:${width}px;height:${height}px;left:${left}px;top:${top}px`;
+  });
+  const activeCue = $derived(
+    cues.find(
+      (cue) => currentTime >= cue.start && currentTime < cue.end,
+    ) ?? null,
+  );
+  const activeCueWords = $derived.by(() => {
+    const cue = activeCue;
+    if (!cue) return [];
+    return cue.words.length
+      ? cue.words
+      : redistributeWords(cue.text, cue.start, cue.end);
+  });
+  const activeWordIndex = $derived.by(() => {
+    const words = activeCueWords;
+    if (words.length === 0) return -1;
+    const inside = words.findIndex(
+      (word) => currentTime >= word.start && currentTime < word.end,
+    );
+    if (inside >= 0) return inside;
+    if (currentTime < words[0].start) return 0;
+    const last = words[words.length - 1];
+    if (currentTime >= last.end) return words.length - 1;
+    let best = 0;
+    let distance = Infinity;
+    words.forEach((word, index) => {
+      const candidate = Math.abs(word.start - currentTime);
+      if (candidate < distance) {
+        distance = candidate;
+        best = index;
+      }
+    });
+    return best;
+  });
+  const previewFont = $derived(
+    (subtitleStyle.size * preview.height) / 896,
+  );
+  const previewMargin = $derived(
+    (subtitleStyle.marginPercent * preview.height) / 100,
+  );
+
+  $effect(() => {
+    const font = project.document.subtitles.font;
+    void ensureFont(font);
+  });
 
   onMount(() => {
     void refreshModel();
@@ -119,11 +209,51 @@
     await cancelTranscription();
   }
 
+  async function ensureFont(font: CaptionerFont) {
+    if (loadedFonts.has(font)) {
+      fontFamily = `Captioner-${font}`;
+      return;
+    }
+    try {
+      const path = await fontPath(font);
+      const family = `Captioner-${font}`;
+      const face = new FontFace(family, `url("${convertFileSrc(path)}")`);
+      await face.load();
+      document.fonts.add(face);
+      loadedFonts.add(font);
+      fontFamily = family;
+    } catch {
+      fontFamily = "system-ui";
+    }
+  }
+
+  function togglePlay() {
+    if (!videoEl) return;
+    if (videoEl.paused) {
+      void videoEl.play();
+    } else {
+      videoEl.pause();
+    }
+  }
+
   function seek(seconds: number) {
     if (videoEl) {
       videoEl.pause();
       videoEl.currentTime = Math.max(0, seconds);
+      currentTime = videoEl.currentTime;
     }
+  }
+
+  function onSeek(event: Event) {
+    if (!videoEl) return;
+    const value = Number((event.currentTarget as HTMLInputElement).value);
+    videoEl.currentTime = value;
+    currentTime = value;
+  }
+
+  function clock(seconds: number) {
+    const total = Math.floor(Number.isFinite(seconds) ? seconds : 0);
+    return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
   }
 
   function updateText(index: number, value: string) {
@@ -284,15 +414,79 @@
 {:else}
   <div class="subs-view">
     <div class="subs-main">
-      <div class="subs-video">
-        <!-- svelte-ignore a11y_media_has_caption -->
-        <video
-          bind:this={videoEl}
-          src={videoUrl(project.videoPath)}
-          preload="metadata"
-          playsinline
-          controls
-        ></video>
+      <div
+        class="subs-video"
+        bind:clientWidth={playerAreaW}
+        bind:clientHeight={playerAreaH}
+      >
+        {#if info}
+          <div
+            class="subs-canvas"
+            style:width={`${preview.width}px`}
+            style:height={`${preview.height}px`}
+            role="button"
+            tabindex="0"
+            aria-label="Previsualización de subtítulos"
+            onclick={togglePlay}
+            onkeydown={(event) => {
+              if (event.key === " " || event.key === "Enter") {
+                event.preventDefault();
+                togglePlay();
+              }
+            }}
+          >
+            <!-- svelte-ignore a11y_media_has_caption -->
+            <video
+              bind:this={videoEl}
+              src={videoUrl(project.videoPath)}
+              preload="metadata"
+              playsinline
+              style={videoStyle}
+              onloadedmetadata={() => {
+                duration = videoEl?.duration ?? info.duration ?? 0;
+                if (videoEl) {
+                  videoEl.currentTime = Math.min(0.05, duration / 2);
+                  currentTime = videoEl.currentTime;
+                }
+              }}
+              ontimeupdate={() => (currentTime = videoEl?.currentTime ?? 0)}
+              onplay={() => (playing = true)}
+              onpause={() => (playing = false)}
+            ></video>
+            {#if activeCue}
+              <div
+                class="subtitle-preview"
+                style:bottom={`${previewMargin}px`}
+                style:font-size={`${previewFont}px`}
+                style:font-family={fontFamily}
+                style:max-width={`${preview.width * 0.88}px`}
+              >
+                {#each activeCueWords as word, index}
+                  {#if index > 0 && !isPunctuation(word.text)}{" "}{/if}<span
+                    class:active={index === activeWordIndex}>{word.text}</span
+                  >
+                {/each}
+              </div>
+            {/if}
+          </div>
+          <div class="subs-controls">
+            <button onclick={togglePlay}>
+              {playing ? "Pausar" : "Reproducir"}
+            </button>
+            <input
+              type="range"
+              min="0"
+              max={Math.max(duration, 0.01)}
+              step="0.01"
+              value={currentTime}
+              aria-label="Posición del vídeo"
+              oninput={onSeek}
+            />
+            <span>{clock(currentTime)} / {clock(duration)}</span>
+          </div>
+        {:else}
+          <p class="missing">No se encuentra el vídeo de este proyecto.</p>
+        {/if}
       </div>
 
       <div class="cue-list">
